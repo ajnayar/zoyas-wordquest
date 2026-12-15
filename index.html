@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Zoya's WordQuest ✨</title>
+  <style>
+    /* =========================================================
+       ZOYA'S WORDQUEST — 3 Switchable Kid-Friendly Themes
+       (Scoped to body[data-theme] to keep :root clean)
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: 'Fredoka', 'Nunito', 'Quicksand', 'Avenir Next Rounded', 'Arial Rounded MT Bold', ui-rounded, 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      line-height: 1.4;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    /* Theme 1: Storybook Magic (Default — starry lavender & warm gold) */
+    body[data-theme="storybook"] {
+      --bg-grad: radial-gradient(circle at 12% 10%, #ffffff 0%, #f5f0ff 38%, #eae0ff 100%);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-soft: #f5f1ff;
+      --surface-border: #dfd3ff;
+      --ink: #2b1d4d;
+      --ink-muted: #65558a;
+      --accent: #7c3aed;
+      --accent-dark: #5b21b6;
+      --accent-soft: #ede9fe;
+      --accent-ink: #ffffff;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --gold-ink: #92400e;
+      --tile-empty-bg: #ffffff;
+      --tile-empty-border: #d7c9fb;
+      --tile-filled-border: #7c3aed;
+      --tile-correct: #1fa35b;
+      --tile-correct-lip: #157d44;
+      --tile-present: #e59a0c;
+      --tile-present-lip: #b87804;
+      --tile-absent: #767d96;
+      --tile-absent-lip: #585f75;
+      --key-bg: #ffffff;
+      --key-lip: #d5c7f7;
+      --key-ink: #2b1d4d;
+      --shadow-card: 0 8px 24px rgba(88, 52, 160, 0.09);
+      --shadow-hover: 0 12px 28px rgba(88, 52, 160, 0.16);
+      --daily-grad: linear-gradient(135deg, #6d28d9 0%, #9333ea 55%, #c026d3 100%);
+      --daily-ink: #ffffff;
+      --sparkle-color: rgba(167, 139, 250, 0.28);
+    }
+
+    /* Theme 2: Cozy Woodland (Famous Five / Secret Seven picnic & treehouse vibes) */
+    body[data-theme="woodland"] {
+      --bg-grad: radial-gradient(circle at 85% 12%, #fffdf6 0%, #f5f2e6 42%, #e6f0df 100%);
+      --surface: rgba(255, 253, 247, 0.94);
+      --surface-solid: #fffdf7;
+      --surface-soft: #f1f6ec;
+      --surface-border: #cfe0c7;
+      --ink: #1e3528;
+      --ink-muted: #526e5c;
+      --accent: #2e7d52;
+      --accent-dark: #1f5c3b;
+      --accent-soft: #e0f2e6;
+      --accent-ink: #ffffff;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --gold-ink: #92400e;
+      --tile-empty-bg: #fffdf8;
+      --tile-empty-border: #c5d8be;
+      --tile-filled-border: #2e7d52;
+      --tile-correct: #1fa35b;
+      --tile-correct-lip: #157d44;
+      --tile-present: #e59a0c;
+      --tile-present-lip: #b87804;
+      --tile-absent: #77847c;
+      --tile-absent-lip: #5a665f;
+      --key-bg: #fffdf8;
+      --key-lip: #c5d6bd;
+      --key-ink: #1e3528;
+      --shadow-card: 0 8px 24px rgba(38, 79, 52, 0.08);
+      --shadow-hover: 0 12px 28px rgba(38, 79, 52, 0.15);
+      --daily-grad: linear-gradient(135deg, #256b46 0%, #3b8c5a 55%, #ca8a04 100%);
+      --daily-ink: #ffffff;
+      --sparkle-color: rgba(74, 154, 102, 0.22);
+    }
+
+    /* Theme 3: Sunny Rainbow (Joyful pastel sky, coral & sunshine pop) */
+    body[data-theme="rainbow"] {
+      --bg-grad: linear-gradient(155deg, #fff5f7 0%, #fffbeb 48%, #eef9ff 100%);
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #ffffff;
+      --surface-soft: #fff5f8;
+      --surface-border: #ffd1e0;
+      --ink: #222647;
+      --ink-muted: #5c6284;
+      --accent: #ec4899;
+      --accent-dark: #be185d;
+      --accent-soft: #fce7f3;
+      --accent-ink: #ffffff;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --gold-ink: #92400e;
+      --tile-empty-bg: #ffffff;
+      --tile-empty-border: #f9bfd3;
+      --tile-filled-border: #ec4899;
+      --tile-correct: #1fa35b;
+      --tile-correct-lip: #157d44;
+      --tile-present: #e59a0c;
+      --tile-present-lip: #b87804;
+      --tile-absent: #768097;
+      --tile-absent-lip: #5a6378;
+      --key-bg: #ffffff;
+      --key-lip: #f3c6d8;
+      --key-ink: #222647;
+      --shadow-card: 0 8px 24px rgba(219, 64, 134, 0.09);
+      --shadow-hover: 0 12px 28px rgba(219, 64, 134, 0.17);
+      --daily-grad: linear-gradient(135deg, #ec4899 0%, #f97316 55%, #eab308 100%);
+      --daily-ink: #ffffff;
+      --sparkle-color: rgba(244, 114, 182, 0.25);
+    }
+
+    /* High contrast colorblind helper mode */
+    body.high-contrast {
+      --tile-correct: #166534;
+      --tile-correct-lip: #0f4724;
+      --tile-present: #c25e00;
+      --tile-present-lip: #8f4400;
+      --tile-absent: #4b5563;
+      --tile-absent-lip: #374151;
+    }
+
+    /* Decorative subtle background sparkles */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bg-star {
+      position: absolute;
+      font-size: 20px;
+      color: var(--sparkle-color);
+      user-select: none;
+      animation: floatStar 7s ease-in-out infinite;
+    }
+    @keyframes floatStar {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.45; }
+      50% { transform: translateY(-10px) rotate(12deg); opacity: 0.9; }
+    }
+
+    /* Confetti overlay */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* App Container */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 14px 28px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 2px solid var(--surface-border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(8px);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--daily-grad);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .brand-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-ink);
+      font-weight: 800;
+      font-size: 0.86rem;
+      border: 1.5px solid rgba(245, 158, 11, 0.35);
+      white-space: nowrap;
+    }
+
+    .stat-pill.streak {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border-color: var(--surface-border);
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 2px solid var(--surface-border);
+      background: var(--surface-solid);
+      color: var(--ink);
+      border-radius: 13px;
+      height: 38px;
+      min-width: 38px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+      transform: translateY(-1px);
+    }
+    .icon-btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-label {
+      display: none;
+    }
+    @media (min-width: 640px) {
+      .btn-label { display: inline; }
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+    }
+    .view.active {
+      display: flex;
+    }
+
+    /* =========================================================
+       HOME VIEW (Topic Picker + Length Toggle + Daily Mystery)
+       ========================================================= */
+    .home-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .length-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 2px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 4px;
+      gap: 4px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .len-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 8px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .len-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    }
+    .len-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .len-btn[aria-pressed="false"] .len-badge {
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+    }
+
+    .theme-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 2px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 4px 8px;
+      box-shadow: var(--shadow-card);
+    }
+    .theme-dot-btn {
+      appearance: none;
+      border: 2px solid transparent;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 5px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .theme-dot-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    /* Daily Mystery Card */
+    .daily-card {
+      background: var(--daily-grad);
+      color: var(--daily-ink);
+      border-radius: 22px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 26px rgba(88, 52, 160, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .daily-card::after {
+      content: "✨";
+      position: absolute;
+      right: 18px;
+      top: -6px;
+      font-size: 64px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    .daily-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .daily-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.22);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      flex-shrink: 0;
+      backdrop-filter: blur(4px);
+    }
+    .daily-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+    }
+    .daily-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 2px 0;
+    }
+    .daily-meta {
+      font-size: 0.84rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+    .daily-btn {
+      appearance: none;
+      border: none;
+      background: #ffffff;
+      color: #4c1d95;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 11px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      position: relative;
+      z-index: 1;
+      white-space: nowrap;
+    }
+    .daily-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0, 0, 0, 0.16); }
+    .daily-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.14); }
+    .daily-btn.done {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      box-shadow: none;
+      border: 2px solid rgba(255, 255, 255, 0.55);
+    }
+
+    /* Topics Grid */
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 2px 4px 10px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .section-heading span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 12px;
+    }
+
+    .topic-card {
+      appearance: none;
+      text-align: left;
+      font-family: inherit;
+      background: var(--surface);
+      border: 2px solid var(--surface-border);
+      border-radius: 20px;
+      padding: 15px 16px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .topic-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+    .topic-card:active {
+      transform: translateY(0);
+    }
+    .topic-card.featured-books {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, var(--surface-solid) 0%, var(--gold-soft) 190%);
+    }
+
+    .topic-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topic-emoji {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--surface-border);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      flex-shrink: 0;
+    }
+    .topic-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .topic-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .topic-fave-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-ink);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .topic-tagline {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .topic-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--surface-border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+    .progress-text {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       GAME VIEW (Board + On-Screen Keyboard)
+       ========================================================= */
+    .game-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      appearance: none;
+      border: 2px solid var(--surface-border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .back-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .active-topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.94rem;
+      box-shadow: var(--shadow-card);
+    }
+    .active-topic-pill .len-chip {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+    .active-topic-pill.is-daily {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold-ink);
+    }
+
+    .game-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+    }
+
+    /* Toast Notification */
+    .toast-host {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 600;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .toast {
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      animation: toastPop 0.22s ease;
+      text-align: center;
+      max-width: 90vw;
+    }
+    @keyframes toastPop {
+      from { opacity: 0; transform: translateY(-8px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Wordle Board */
+    .board-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 2px 0;
+    }
+
+    .board {
+      display: grid;
+      grid-template-rows: repeat(6, 1fr);
+      gap: 7px;
+      width: 100%;
+      max-width: min(332px, 47dvh);
+    }
+    .board.cols-4 {
+      max-width: min(276px, 39dvh);
+    }
+
+    .board-row {
+      display: grid;
+      gap: 8px;
+    }
+    .board.cols-4 .board-row { grid-template-columns: repeat(4, 1fr); }
+    .board.cols-5 .board-row { grid-template-columns: repeat(5, 1fr); }
+
+    .tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 15px;
+      background: var(--tile-empty-bg);
+      border: 2.5px solid var(--tile-empty-border);
+      box-shadow: 0 4px 0 var(--tile-empty-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.55rem, 6.2vw, 2.05rem);
+      font-weight: 900;
+      color: var(--ink);
+      user-select: none;
+      text-transform: uppercase;
+      position: relative;
+      transition: border-color 0.12s ease, transform 0.12s ease;
+    }
+
+    .tile.filled {
+      border-color: var(--tile-filled-border);
+      box-shadow: 0 4px 0 var(--tile-filled-border);
+      animation: tilePop 0.14s ease;
+    }
+
+    .tile.correct {
+      background: var(--tile-correct);
+      border-color: var(--tile-correct);
+      box-shadow: 0 4px 0 var(--tile-correct-lip);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+
+    .tile.present {
+      background: var(--tile-present);
+      border-color: var(--tile-present);
+      box-shadow: 0 4px 0 var(--tile-present-lip);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .tile.absent {
+      background: var(--tile-absent);
+      border-color: var(--tile-absent);
+      box-shadow: 0 4px 0 var(--tile-absent-lip);
+      color: #ffffff;
+    }
+
+    /* Optional high-contrast corner symbols */
+    body.high-contrast .tile.correct::after {
+      content: "✓";
+      position: absolute;
+      top: 3px;
+      right: 5px;
+      font-size: 0.65rem;
+      opacity: 0.9;
+    }
+    body.high-contrast .tile.present::after {
+      content: "↔";
+      position: absolute;
+      top: 3px;
+      right: 5px;
+      font-size: 0.65rem;
+      opacity: 0.9;
+    }
+
+    @keyframes tilePop {
+      0% { transform: scale(0.88); }
+      55% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .tile.flip {
+      animation: tileFlip 0.46s ease forwards;
+    }
+    @keyframes tileFlip {
+      0% { transform: rotateX(0deg); }
+      49% { transform: rotateX(90deg); }
+      51% { transform: rotateX(90deg); }
+      100% { transform: rotateX(0deg); }
+    }
+
+    .tile.win-bounce {
+      animation: winBounce 0.55s ease;
+    }
+    @keyframes winBounce {
+      0%, 100% { transform: translateY(0); }
+      35% { transform: translateY(-14px) scale(1.05); }
+      65% { transform: translateY(-4px); }
+    }
+
+    .board-row.shake {
+      animation: rowShake 0.42s ease;
+    }
+    @keyframes rowShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-7px); }
+      36% { transform: translateX(7px); }
+      54% { transform: translateX(-5px); }
+      72% { transform: translateX(5px); }
+      90% { transform: translateX(-2px); }
+    }
+
+    /* Compact color legend hint right above keyboard */
+    .mini-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .legend-swatch.c { background: var(--tile-correct); }
+    .legend-swatch.p { background: var(--tile-present); }
+    .legend-swatch.a { background: var(--tile-absent); }
+
+    /* On-Screen Touch Keyboard */
+    .keyboard {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 6px 2px 4px;
+      touch-action: manipulation;
+    }
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+    }
+    .key-btn {
+      appearance: none;
+      flex: 1;
+      height: 50px;
+      min-width: 0;
+      border: 1.5px solid var(--key-lip);
+      border-radius: 12px;
+      background: var(--key-bg);
+      color: var(--key-ink);
+      box-shadow: 0 3px 0 var(--key-lip);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: clamp(0.95rem, 3.6vw, 1.12rem);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .key-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--key-lip);
+    }
+    .key-btn.wide {
+      flex: 1.65;
+      padding: 0 5px;
+      font-size: clamp(0.66rem, 2.5vw, 0.88rem);
+      letter-spacing: 0.01em;
+    }
+    .key-btn.enter-ready {
+      background: var(--accent);
+      border-color: var(--accent-dark);
+      box-shadow: 0 3px 0 var(--accent-dark);
+      color: #ffffff;
+    }
+    .key-btn.correct {
+      background: var(--tile-correct);
+      border-color: var(--tile-correct-lip);
+      box-shadow: 0 3px 0 var(--tile-correct-lip);
+      color: #ffffff;
+    }
+    .key-btn.present {
+      background: var(--tile-present);
+      border-color: var(--tile-present-lip);
+      box-shadow: 0 3px 0 var(--tile-present-lip);
+      color: #ffffff;
+    }
+    .key-btn.absent {
+      background: var(--tile-absent);
+      border-color: var(--tile-absent-lip);
+      box-shadow: 0 3px 0 var(--tile-absent-lip);
+      color: #ffffff;
+      opacity: 0.72;
+    }
+
+    /* =========================================================
+       MODALS (Native <dialog> with light-dismiss)
+       ========================================================= */
+    dialog.quest-modal {
+      border: 2.5px solid var(--surface-border);
+      border-radius: 26px;
+      background: var(--surface-solid);
+      color: var(--ink);
+      padding: 0;
+      width: min(500px, 92vw);
+      max-height: 88dvh;
+      box-shadow: 0 24px 60px rgba(24, 16, 48, 0.28);
+      overflow: hidden;
+    }
+    dialog.quest-modal::backdrop {
+      background: rgba(25, 16, 48, 0.48);
+      backdrop-filter: blur(4px);
+    }
+    dialog.quest-modal[open] {
+      animation: modalIn 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 12px;
+      border-bottom: 1.5px solid var(--surface-border);
+      background: var(--surface-soft);
+    }
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-close {
+      appearance: none;
+      border: 1.5px solid var(--surface-border);
+      background: var(--surface-solid);
+      color: var(--ink);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+
+    .modal-body {
+      padding: 18px 20px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Result Modal specifics */
+    .result-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .result-emoji-big {
+      font-size: 3.1rem;
+      line-height: 1;
+      animation: winBounce 0.7s ease;
+    }
+    .result-heading {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .result-sub {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .word-reveal-tiles {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin: 4px 0;
+    }
+    .reveal-mini-tile {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--tile-correct);
+      box-shadow: 0 3px 0 var(--tile-correct-lip);
+      color: #fff;
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+    .reveal-mini-tile.missed {
+      background: var(--accent);
+      box-shadow: 0 3px 0 var(--accent-dark);
+    }
+
+    .stars-earned-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-ink);
+      font-weight: 800;
+      font-size: 0.96rem;
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .fun-fact-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--surface-border);
+      border-radius: 18px;
+      padding: 13px 15px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .fun-fact-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .new-sticker-banner {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #78350f;
+    }
+    .new-sticker-banner .ns-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    .new-sticker-banner strong {
+      display: block;
+      font-size: 0.94rem;
+    }
+    .new-sticker-banner span {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .primary-btn, .secondary-btn {
+      appearance: none;
+      flex: 1;
+      min-width: 130px;
+      padding: 12px 16px;
+      border-radius: 15px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .primary-btn {
+      border: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 4px 0 var(--accent-dark);
+    }
+    .primary-btn:hover { transform: translateY(-1px); }
+    .primary-btn:active { transform: translateY(1px); }
+
+    .secondary-btn {
+      border: 2px solid var(--surface-border);
+      background: var(--surface-solid);
+      color: var(--ink);
+    }
+    .secondary-btn:hover { border-color: var(--accent); }
+
+    /* Sticker Book Grid */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--surface-border);
+      border-radius: 15px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .stat-cap {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .stickers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 10px;
+    }
+    .sticker-item {
+      border-radius: 18px;
+      padding: 12px 10px;
+      text-align: center;
+      border: 2px solid var(--surface-border);
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .sticker-item.unlocked {
+      background: linear-gradient(180deg, #ffffff 0%, var(--gold-soft) 150%);
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.16);
+    }
+    .sticker-item.locked {
+      opacity: 0.62;
+    }
+    .sticker-badge-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--surface-solid);
+      border: 2px solid var(--surface-border);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+    .sticker-item.unlocked .sticker-badge-circle {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16);
+    }
+    .sticker-item.locked .sticker-badge-circle {
+      filter: grayscale(1);
+    }
+    .sticker-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .sticker-desc {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.25;
+    }
+
+    /* Help Modal examples */
+    .example-row {
+      display: flex;
+      gap: 6px;
+      margin: 6px 0 4px;
+    }
+    .ex-tile {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid var(--tile-empty-border);
+      background: var(--tile-empty-bg);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+    .ex-tile.c { background: var(--tile-correct); border-color: var(--tile-correct); color: #fff; }
+    .ex-tile.p { background: var(--tile-present); border-color: var(--tile-present); color: #fff; }
+    .ex-tile.a { background: var(--tile-absent); border-color: var(--tile-absent); color: #fff; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--surface-border);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .switch-btn {
+      appearance: none;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: #cbd5e1;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .switch-btn::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+    .switch-btn[aria-checked="true"] {
+      background: var(--accent);
+    }
+    .switch-btn[aria-checked="true"]::after {
+      transform: translateX(20px);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Responsive polish for smaller phones */
+    @media (max-width: 540px) {
+      .app-shell { padding: 8px 10px 12px; }
+      .top-bar { padding: 7px 10px; border-radius: 16px; margin-bottom: 8px; gap: 6px; }
+      .brand-logo { width: 32px; height: 32px; font-size: 16px; border-radius: 10px; }
+      .brand-title { font-size: 1rem; }
+      .brand-sub { display: none; }
+      .icon-btn { height: 34px; min-width: 34px; padding: 0 7px; border-radius: 10px; }
+      .stat-pill { padding: 4px 8px; font-size: 0.8rem; }
+      .game-subbar { flex-wrap: nowrap; gap: 6px; margin-bottom: 6px; }
+      .back-btn { padding: 6px 10px; font-size: 0.8rem; border-radius: 11px; white-space: nowrap; }
+      .active-topic-pill {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        gap: 5px;
+        min-width: 0;
+        flex: 1;
+        justify-content: center;
+      }
+      .active-topic-pill #activeTopicName {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .active-topic-pill .len-chip { display: none; }
+      .game-stage { gap: 8px; }
+      .board { gap: 5px; max-width: min(310px, 43dvh); }
+      .board.cols-4 { max-width: min(252px, 34dvh); }
+      .board-row { gap: 5px; }
+      .tile { border-radius: 11px; border-width: 2px; box-shadow: 0 3px 0 var(--tile-empty-border); font-size: 1.45rem; }
+      .mini-legend { font-size: 0.72rem; gap: 9px; }
+      .keyboard { gap: 5px; padding: 2px 0; }
+      .key-btn { height: 44px; border-radius: 9px; }
+      .kb-row { gap: 4px; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="storybook">
+  <div class="bg-decor" aria-hidden="true">
+    <span class="bg-star" style="top: 8%; left: 5%; animation-delay: 0s;">✦</span>
+    <span class="bg-star" style="top: 16%; right: 7%; animation-delay: 1.4s;">★</span>
+    <span class="bg-star" style="top: 48%; left: 3%; animation-delay: 2.8s;">✧</span>
+    <span class="bg-star" style="top: 62%; right: 4%; animation-delay: 0.9s;">✦</span>
+    <span class="bg-star" style="bottom: 14%; left: 9%; animation-delay: 3.5s;">★</span>
+    <span class="bg-star" style="bottom: 10%; right: 11%; animation-delay: 2.1s;">✧</span>
+  </div>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+  <div class="sr-only" id="srStatus" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">✨</div>
+        <div>
+          <h1 class="brand-title">Zoya's WordQuest</h1>
+          <p class="brand-sub">Pick a topic &amp; crack the mystery word!</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="stat-pill" title="Total Stars Earned" aria-label="Total stars earned">
+          <span>⭐</span><span id="hdrStars">0</span>
+        </div>
+        <div class="stat-pill streak" title="Current Win Streak" aria-label="Current win streak">
+          <span>🔥</span><span id="hdrStreak">0</span>
+        </div>
+        <button class="icon-btn" id="btnStickers" type="button" aria-label="Open Zoya's Sticker Book">
+          <span>🏅</span><span class="btn-label">Stickers</span>
+        </button>
+        <button class="icon-btn" id="btnThemeCycle" type="button" aria-label="Switch color theme" title="Switch Theme">
+          <span id="themeIcon">🪄</span><span class="btn-label" id="themeShortLabel">Magic</span>
+        </button>
+        <button class="icon-btn" id="btnSound" type="button" aria-label="Toggle sound effects" title="Toggle Sound">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <button class="icon-btn" id="btnHelp" type="button" aria-label="How to Play" title="How to Play">
+          <span>❓</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HOME / TOPIC PICKER VIEW -->
+    <main id="homeView" class="view active" aria-label="Choose a Topic">
+      <div class="home-controls">
+        <div class="length-toggle" role="group" aria-label="Choose word length">
+          <button class="len-btn" id="len4Btn" type="button" aria-pressed="true">
+            <span>4 Letters</span><span class="len-badge">Easy</span>
+          </button>
+          <button class="len-btn" id="len5Btn" type="button" aria-pressed="false">
+            <span>5 Letters</span><span class="len-badge">Challenge</span>
+          </button>
+        </div>
+
+        <div class="theme-pills" role="group" aria-label="Choose visual theme">
+          <button class="theme-dot-btn" data-set-theme="storybook" type="button" aria-pressed="true">🪄 Magic</button>
+          <button class="theme-dot-btn" data-set-theme="woodland" type="button" aria-pressed="false">🌿 Woodland</button>
+          <button class="theme-dot-btn" data-set-theme="rainbow" type="button" aria-pressed="false">🌈 Rainbow</button>
+        </div>
+      </div>
+
+      <!-- DAILY MYSTERY WORD BANNER -->
+      <section class="daily-card" aria-label="Daily Mystery Word">
+        <div class="daily-left">
+          <div class="daily-icon" id="dailyTopicIcon" aria-hidden="true">🌟</div>
+          <div>
+            <div class="daily-kicker" id="dailyDateLabel">Daily Mystery Word</div>
+            <div class="daily-title" id="dailyTitle">Today's Bonus Puzzle (+1 Bonus ⭐)</div>
+            <div class="daily-meta" id="dailyMeta">Topic: Books &amp; Adventures · 4 Letters</div>
+          </div>
+        </div>
+        <button class="daily-btn" id="btnPlayDaily" type="button">Play Daily 🌟</button>
+      </section>
+
+      <!-- TOPICS GRID -->
+      <div class="section-heading">
+        <h2>Choose Your Topic</h2>
+        <span id="totalSolvedLabel">0 words solved</span>
+      </div>
+      <div class="topics-grid" id="topicsGrid"></div>
+    </main>
+
+    <!-- GAME BOARD VIEW -->
+    <main id="gameView" class="view" aria-label="WordQuest Puzzle Board">
+      <div class="game-subbar">
+        <button class="back-btn" id="btnBackHome" type="button">← Topics</button>
+        <div class="active-topic-pill" id="activeTopicPill">
+          <span id="activeTopicIcon">📚</span>
+          <span id="activeTopicName">Books &amp; Adventures</span>
+          <span class="len-chip" id="activeLenChip">4 Letters</span>
+        </div>
+        <button class="back-btn" id="btnNewWord" type="button" title="Skip to a different word">🔀 Skip</button>
+      </div>
+
+      <div class="game-stage">
+        <div class="board-wrap">
+          <div class="board cols-4" id="board" role="grid" aria-label="Letter grid"></div>
+        </div>
+
+        <div class="mini-legend" aria-hidden="true">
+          <span class="legend-dot"><span class="legend-swatch c"></span>Right spot</span>
+          <span class="legend-dot"><span class="legend-swatch p"></span>Wrong spot</span>
+          <span class="legend-dot"><span class="legend-swatch a"></span>Not in word</span>
+        </div>
+
+        <div class="keyboard" id="keyboard" role="group" aria-label="On-screen keyboard"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- END-OF-ROUND RESULT DIALOG -->
+  <dialog id="resultDialog" class="quest-modal" aria-labelledby="resHeading">
+    <div class="modal-head">
+      <h3 id="resModalTitle">✨ Puzzle Complete!</h3>
+      <button class="modal-close" type="button" data-close-dialog="resultDialog" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="result-hero">
+        <div class="result-emoji-big" id="resEmoji">🎉</div>
+        <h4 class="result-heading" id="resHeading">Brilliant, Zoya!</h4>
+        <p class="result-sub" id="resSub">You solved it in 3 tries!</p>
+        <div class="word-reveal-tiles" id="resTiles"></div>
+        <div class="stars-earned-pill" id="resStarsPill" style="display:none;">⭐⭐⭐ +3 Stars!</div>
+      </div>
+
+      <div class="fun-fact-box">
+        <div class="fun-fact-label">✨ Fun Fact</div>
+        <div id="resFact"></div>
+      </div>
+
+      <div id="resNewStickersWrap"></div>
+
+      <div class="modal-actions">
+        <button class="secondary-btn" id="btnResTopics" type="button">Pick Topic</button>
+        <button class="primary-btn" id="btnResNext" type="button">Next Word →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- STICKER BOOK DIALOG -->
+  <dialog id="stickersDialog" class="quest-modal" aria-labelledby="stickersTitle">
+    <div class="modal-head">
+      <h3 id="stickersTitle">🏅 Zoya's Sticker Book</h3>
+      <button class="modal-close" type="button" data-close-dialog="stickersDialog" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-num" id="stStars">0</div>
+          <div class="stat-cap">⭐ Stars</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stWins">0</div>
+          <div class="stat-cap">🏆 Solved</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stStreak">0</div>
+          <div class="stat-cap">🔥 Streak</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stBest">0</div>
+          <div class="stat-cap">👑 Best</div>
+        </div>
+      </div>
+
+      <div style="font-size:0.86rem;font-weight:800;color:var(--ink-muted);" id="stickerCountLabel">
+        0 of 18 stickers unlocked
+      </div>
+      <div class="stickers-grid" id="stickersGrid"></div>
+    </div>
+  </dialog>
+
+  <!-- HOW TO PLAY & SETTINGS DIALOG -->
+  <dialog id="helpDialog" class="quest-modal" aria-labelledby="helpTitle">
+    <div class="modal-head">
+      <h3 id="helpTitle">❓ How to Play WordQuest</h3>
+      <button class="modal-close" type="button" data-close-dialog="helpDialog" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0;font-weight:600;">
+        Guess the secret word from your chosen topic in <strong>6 tries</strong>! Every guess must be a real English word. After each guess, the tiles flip to show how close you are:
+      </p>
+
+      <div>
+        <div class="example-row">
+          <div class="ex-tile c">W</div>
+          <div class="ex-tile">A</div>
+          <div class="ex-tile">N</div>
+          <div class="ex-tile">D</div>
+        </div>
+        <div style="font-size:0.86rem;font-weight:600;color:var(--ink-muted);">
+          <strong>Green</strong> means <strong>W</strong> is in the word and in the <strong>exact right spot</strong>!
+        </div>
+      </div>
+
+      <div>
+        <div class="example-row">
+          <div class="ex-tile">B</div>
+          <div class="ex-tile p">O</div>
+          <div class="ex-tile">O</div>
+          <div class="ex-tile">K</div>
+        </div>
+        <div style="font-size:0.86rem;font-weight:600;color:var(--ink-muted);">
+          <strong>Yellow</strong> means <strong>O</strong> is in the word, but in a <strong>different spot</strong>.
+        </div>
+      </div>
+
+      <div>
+        <div class="example-row">
+          <div class="ex-tile">C</div>
+          <div class="ex-tile">L</div>
+          <div class="ex-tile">U</div>
+          <div class="ex-tile a">E</div>
+        </div>
+        <div style="font-size:0.86rem;font-weight:600;color:var(--ink-muted);">
+          <strong>Gray</strong> means <strong>E</strong> is not in the secret word at all.
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <span>🎨 High-Contrast Tile Symbols (✓ / ↔)</span>
+        <button class="switch-btn" id="hcSwitch" type="button" role="switch" aria-checked="false" aria-label="Toggle high-contrast tile symbols"></button>
+      </div>
+
+      <button class="primary-btn" type="button" data-close-dialog="helpDialog">Got It — Let's Play! ✨</button>
+    </div>
+  </dialog>
+
+  <script>
+    /* =========================================================
+       EMBEDDED GAME DATA (414 Curated Puzzles + 9,912-Word Dict)
+       ========================================================= */
+    const GAME_DATA = {"topics": {"books": {"name": "Books & Adventures", "icon": "📚", "tagline": "Spells, clues, secret islands & storybook quests", "w4": [["BOOK", "📖", "The world's largest book is over 16 feet tall and weighs more than a car!"], ["WAND", "🪄", "In magical stories, wands are often carved from special woods like holly, oak, or elder."], ["CLUE", "🔍", "Young detectives look for tiny clues like footprints, notes, or secret maps to solve mysteries!"], ["CAVE", "🦇", "Sea caves are carved by ocean waves crashing against rocky cliffs for thousands of years."], ["ISLE", "🏝️", "An isle is a small island — the perfect setting for a secret adventure and a ruined castle!"], ["BOAT", "⛵", "Rowboats let explorers glide quietly across bays and coves to reach hidden islands."], ["CAMP", "⛺", "Camping under the stars with sleeping bags and warm cocoa makes any adventure unforgettable."], ["TENT", "🏕️", "Some adventure tents can pop up in just seconds to keep campers cozy and dry."], ["CODE", "🔐", "Secret societies love using ciphers and codes so only club members can read their messages!"], ["NOTE", "✉️", "A folded note tucked into a hollow tree is a classic way for mystery clubs to share secrets."], ["HERO", "🦸", "In great stories, heroes aren't fearless — they are brave even when things feel scary."], ["TALE", "📜", "Long before printed books, people shared fairy tales and adventures aloud around campfires."], ["PAGE", "📄", "Turning a crisp paper page releases a cozy scent that book lovers call 'bibliosmia'!"], ["READ", "📚", "Reading for just 20 minutes a day introduces you to over a million words every year!"], ["PLOT", "🗺️", "Every exciting mystery plot has a puzzle, a twist, and a clever solution at the end."], ["ROPE", "🪢", "Explorers pack sturdy rope for tying boats, climbing cliffs, and building treehouse pulleys."], ["FORT", "🏰", "A secret clubhouse or backyard fort is the best headquarters for a mystery-solving club!"], ["SHED", "🏡", "Many famous fictional detective clubs hold their secret meetings inside a cozy garden shed."], ["HUNT", "🧭", "A treasure hunt uses riddles and landmarks to lead brave seekers to a hidden prize."], ["MASK", "🎭", "Disguises and masks help clever characters sneak past guards in classic adventure novels."], ["LOCK", "🔒", "Old iron padlocks often had giant skeleton keys with fancy loops at the top."], ["TOAD", "🐸", "In wizard tales, toads and owls are popular magical pets — though toads love hopping away!"], ["ROBE", "🧙", "Wizards and scholars have worn long flowing robes in stories for hundreds of years."], ["FIVE", "🖐️", "In famous adventure books, a brave team of five friends (including a loyal dog!) can solve any case."], ["GATE", "⛩️", "An old creaky iron gate often marks the entrance to a mysterious manor or secret garden."], ["DOOR", "🚪", "Hidden trapdoors and revolving bookcases are favorite secrets in old castle stories!"], ["PASS", "🎟️", "Secret clubs always need a password so intruders cannot sneak into their meetings."], ["PACK", "🎒", "Smart adventurers pack sandwiches, ginger beer, a flashlight, and a notebook in their pack!"], ["LOOT", "💰", "Hidden smugglers' loot in adventure stories is often tucked inside old wooden crates."], ["POEM", "✒️", "Some mysterious riddles in fantasy books are written as rhyming poems you must decode!"]], "w5": [["BROOM", "🧹", "In magical lore, enchanted brooms can zoom high above castles and clouds!"], ["CLOAK", "🧥", "An invisibility cloak is one of the coolest magical treasures in fantasy stories."], ["SPELL", "✨", "Many fantasy spells are invented from ancient Latin words for light, flying, or unlocking!"], ["QUILL", "🪶", "Before ballpoint pens existed, authors wrote entire books by dipping feather quills into ink."], ["TORCH", "🔦", "In British adventure books, a flashlight is called a 'torch' — essential for dark tunnels!"], ["BADGE", "🎖️", "Members of a secret detective club wear a special badge to show they belong to the team."], ["QUEST", "🗡️", "A quest is a big journey with a goal — like finding a lost treasure or saving a kingdom."], ["SEVEN", "7️⃣", "Seven is a favorite lucky number in stories, from seven-member mystery clubs to seven magical books!"], ["SCOUT", "🔭", "A good scout keeps sharp eyes and ears open to spot clues nobody else notices."], ["SHACK", "🏚️", "An abandoned wooden shack on the moors is always a suspicious spot in a mystery novel!"], ["TRAIL", "🥾", "Detectives follow a trail of bent twigs, muddy prints, or dropped buttons through the woods."], ["CHEST", "🧰", "Heavy wooden treasure chests were banded with iron to keep gold and maps safe at sea."], ["GHOST", "👻", "In mystery books, a spooky 'ghost' in an old house often turns out to be a clever trick!"], ["WITCH", "🧙‍♀️", "Storybook witches brew bubbling potions, read thick spellbooks, and fly beneath the moon."], ["CHARM", "🔮", "A charm can be a tiny lucky trinket on a bracelet or a cheerful little magical spell."], ["TRAIN", "🚂", "Steam trains puffing through misty hills carry boarding-school kids to magical adventures!"], ["SCARF", "🧣", "Striped house scarves keep students warm in drafty stone castles during winter terms."], ["CLIFF", "⛰️", "High coastal cliffs often hide secret smugglers' paths winding down to the sea."], ["TOWER", "🗼", "Tall castle towers give owls a breezy perch and wizards a starry view of the night sky."], ["STORY", "📖", "Every great story begins with a spark of imagination — and you can write your own too!"], ["NOVEL", "📕", "A novel is a long chapter book that lets you spend days exploring another world."], ["FABLE", "🦊", "A fable is a short story, often with talking animals, that teaches a wise lesson."], ["TROLL", "👹", "In folklore, trolls live under stone bridges or inside caves and love asking tricky riddles."], ["SNAKE", "🐍", "Mythical stories around the world feature clever giant snakes guarding ancient vaults."], ["HOUSE", "🏠", "At classic boarding schools, students are sorted into houses that compete for a trophy cup!"], ["MAGIC", "🪄", "Arthur C. Clarke famously said any advanced science looks just like magic at first."], ["VAULT", "🏦", "Underground bank vaults in fantasy worlds are sometimes guarded by rattling carts and dragons!"], ["STONE", "💎", "Legendary magical stones in old myths were said to grant wisdom or turn metal into gold."], ["SWORD", "⚔️", "In King Arthur's legend, only the true hero could pull the enchanted sword from the stone."], ["CABIN", "🛖", "A cozy woodland cabin with a crackling fireplace is the perfect place to read on a rainy day."]]}, "animals": {"name": "Animals & Pets", "icon": "🐾", "tagline": "Cuddly pets, forest friends & wild creatures", "w4": [["FROG", "🐸", "Frogs don't drink water with their mouths — they absorb it right through their skin!"], ["BEAR", "🐻", "A bear can smell a tasty snack from miles away — way better than a bloodhound!"], ["PONY", "🐴", "A pony isn't a baby horse; it's a full-grown horse breed that stays short and sturdy."], ["DUCK", "🦆", "A duck's feathers are waterproof thanks to a special oil that makes raindrops roll right off."], ["LION", "🦁", "A lion's mighty roar is so loud you can hear it from five miles away!"], ["WOLF", "🐺", "Wolves live in close family packs and howl to say hello across long distances."], ["DEER", "🦌", "Baby deer are born with white spots that help them blend into dappled forest sunlight."], ["SEAL", "🦭", "Seals can sleep underwater and bob up to the surface to take a breath without waking up!"], ["CRAB", "🦀", "Crabs usually walk sideways because of the clever way their leg joints bend."], ["FISH", "🐠", "Some coral-reef fish change their bright colors at night to stay hidden while they sleep."], ["BIRD", "🐦", "Hummingbirds are the only birds on Earth that can hover in place and fly backwards!"], ["GOAT", "🐐", "Mountain goats have rubbery hooves that let them balance on tiny rocky ledges."], ["LAMB", "🐑", "Lambs recognize their mother's voice just a few days after they are born!"], ["HARE", "🐇", "Hares have extra-long ears and can sprint up to 45 miles per hour across open fields."], ["SWAN", "🦢", "Swans have more than 25,000 feathers on their bodies to keep them warm on icy lakes."], ["DOVE", "🕊️", "Doves are famous symbols of peace and have an amazing built-in sense of direction."], ["HAWK", "🦅", "A hawk's eyesight is about eight times sharper than a human's!"], ["MOTH", "🦋", "Many moths use fuzzy, feather-like antennae to smell flowers in the dark."], ["WORM", "🪱", "Earthworms don't have eyes or ears, but they help gardens grow by keeping soil healthy!"], ["MOLE", "🐾", "Moles have huge shovel-shaped front paws that let them dig tunnels super fast."], ["ORCA", "🐋", "Orcas are actually the largest members of the dolphin family and travel in loving pods!"], ["PUMA", "🐆", "Pumas cannot roar like lions, so instead they chirp, whistle, and purr like giant housecats."], ["KIWI", "🥝", "The kiwi is a fuzzy, flightless bird from New Zealand with nostrils at the tip of its beak!"], ["MICE", "🐭", "Mice actually 'sing' ultrasonic songs that are too high-pitched for human ears to hear."], ["COLT", "🐴", "A young foal can stand up and walk within just one hour of being born!"]], "w5": [["PANDA", "🐼", "Giant pandas spend up to 12 hours a day munching bamboo and have a special extra thumb to grip stalks!"], ["TIGER", "🐯", "Every tiger has a completely unique stripe pattern — just like human fingerprints!"], ["ZEBRA", "🦓", "A zebra's dazzling black-and-white stripes help confuse biting flies and keep it cool."], ["PUPPY", "🐶", "Puppies are born with super noses and can learn dozens of words and playful tricks!"], ["BUNNY", "🐰", "Happy bunnies do a joyful mid-air twist and jump called a 'binky'!"], ["KOALA", "🐨", "Koalas sleep up to 20 hours a day perched safely in the forks of eucalyptus trees."], ["HORSE", "🐎", "Horses can nap while standing up thanks to a special locking system in their legs."], ["SHEEP", "🐑", "Sheep have rectangular pupils that let them see almost all the way behind them!"], ["WHALE", "🐳", "The blue whale's heart is as big as a small car, and its song travels across whole oceans!"], ["SHARK", "🦈", "Sharks don't have a single bone in their bodies — their skeletons are made of bendy cartilage."], ["EAGLE", "🦅", "Bald eagles build the biggest tree nests in North America, sometimes wider than a bed!"], ["OTTER", "🦦", "Sea otters hold hands while floating on their backs so they don't drift apart during naps!"], ["CAMEL", "🐪", "A camel's hump stores fat — not water — and they have three eyelids to block desert sand."], ["MOUSE", "🐭", "A tiny harvest mouse builds a round woven grass nest suspended between tall wheat stalks!"], ["GOOSE", "🪿", "Geese fly in a V-shape so the bird behind gets an air boost and uses less energy."], ["SNAIL", "🐌", "A garden snail can carry its spiral shell everywhere and even take naps for months in dry weather."], ["SLOTH", "🦥", "Sloths hang upside down so comfortably that they can even sleep while clinging to a branch!"], ["LLAMA", "🦙", "Llamas hum softly to each other to say hello and keep their herd together."], ["GECKO", "🦎", "Geckos can climb straight up smooth glass thanks to millions of microscopic hairs on their toes!"], ["HIPPO", "🦛", "Hippos make their own natural pinkish 'sunscreen' to protect their skin in the hot sun."], ["MOOSE", "🫎", "Moose are amazing swimmers and can even dive underwater to munch on lake plants!"], ["ROBIN", "🐦", "Robins tilt their heads not just to listen, but to spot earthworms with their sharp side-facing eyes."], ["KITTY", "🐱", "A kitty's purr vibrates at a gentle frequency that actually helps calm both cats and humans!"], ["SKUNK", "🦨", "Before spraying, a skunk stamps its front feet and even does a handstand as a polite warning!"], ["LEMUR", "🐒", "Ring-tailed lemurs love sunbathing — they sit upright with their arms stretched wide to warm up!"], ["RAVEN", "🐦‍⬛", "Ravens are super smart birds that love sliding down snowy roofs just for fun!"]]}, "magic": {"name": "Magic & Fairy Tales", "icon": "✨", "tagline": "Crowns, pixies, wishes & sparkling realms", "w4": [["WAND", "🪄", "A flick of a magic wand in fairy tales can turn a pumpkin into a golden carriage!"], ["KING", "👑", "In fairy tales, kings often host grand royal banquets and riddle contests at the castle."], ["STAR", "⭐", "Wishing upon the very first star you see at twilight is a tradition centuries old!"], ["WISH", "🌠", "In classic folk tales, genies and fairy godmothers love granting three magical wishes."], ["MOON", "🌙", "Fairy rings in folklore are said to glow brightest under a silver full moon."], ["GLOW", "✨", "Fireflies create a real-life magical glow called bioluminescence on warm summer nights!"], ["RING", "💍", "Enchanted rings in old legends could make their wearer invisible or let them talk to birds."], ["WING", "🧚", "Fairy wings in storybook paintings are often patterned like delicate stained glass or butterflies."], ["FAWN", "🦌", "Woodland fawns are classic gentle companions to forest fairies in enchanted tales."], ["GEMS", "💎", "Sparkling gems like rubies, emeralds, and sapphires form deep underground over millions of years!"], ["LORE", "📜", "Lore means the treasure chest of ancient legends, myths, and traditions passed down over time."], ["MIST", "🌫️", "Swirling morning mist over a lake makes any woodland look like an enchanted kingdom."], ["DUST", "✨", "A pinch of sparkling pixie dust is all it takes to lift off toward Neverland in storybooks!"], ["GOLD", "🪙", "In Irish folklore, a clever leprechaun hides a pot of gleaming gold at the rainbow's end."], ["ROSE", "🌹", "An enchanted glass-domed rose is one of the most famous symbols in fairy tale history."], ["SILK", "🎀", "Real silk is spun by tiny silkworms and shimmers like spun moonbeams!"], ["LAMP", "🪔", "In the tale of Aladdin, rubbing an old brass lamp summons a mighty wish-granting genie."], ["BELL", "🔔", "Tiny silver bells in folklore are said to chime softly whenever a fairy flies nearby."], ["SONG", "🎵", "Enchanted songs in legends can put grumpy dragons to sleep or open hidden mountain doors."], ["AURA", "🌈", "An aura is a soft, shimmering halo of light surrounding something magical."], ["DEED", "🌟", "In every fairy tale, a single kind deed turns out to be the strongest magic of all!"], ["BREW", "🧪", "Storybook potions often brew with giggle-berries, starlight, and a pinch of cinnamon."], ["ELMS", "🌳", "Tall ancient elms form arching green tunnels that feel like gateways to a fairy realm."], ["HARP", "🪕", "In Jack and the Beanstalk, a golden harp plays enchanting melodies all by itself!"], ["MYTH", "🦄", "Unicorns, griffins, and phoenixes all come from wonderful ancient myths around the world."]], "w5": [["FAIRY", "🧚", "Fairy godmothers in classic tales arrive just in time to turn kindness into magic!"], ["MAGIC", "🪄", "Real stage magicians use clever science, timing, and practice to create jaw-dropping illusions!"], ["CROWN", "👑", "Royal crowns are often decorated with velvet, pearls, and colorful gemstones."], ["QUEEN", "👸", "In chess, the Queen is the most powerful piece on the entire board!"], ["SPELL", "✨", "A fairy-tale spell often rhymes so the wizard or fairy never forgets a single word."], ["PIXIE", "🧚‍♀️", "Pixies in English folklore are tiny, playful sprites who love dancing in wildflower meadows."], ["CHARM", "🍀", "Four-leaf clovers are famous lucky charms — only about 1 in 5,000 clovers has four leaves!"], ["ANGEL", "👼", "Snow angels are made by lying back in fresh fluffy snow and flapping your arms and legs!"], ["GENIE", "🧞", "The word 'genie' comes from ancient Arabian tales of magical spirits full of wit and wonder."], ["ELVES", "🧝", "In the Shoemaker fairy tale, helpful tiny elves secretly stitch beautiful shoes overnight!"], ["TIARA", "👑", "A sparkling tiara is a half-circle crown worn for royal balls, recitals, and dress-up!"], ["ROYAL", "🏰", "Purple used to be called the 'royal' color because ancient purple dye was rarer than gold!"], ["DREAM", "💭", "Every single person dreams several times a night — even if we forget them by breakfast!"], ["SPARK", "⚡", "Even a tiny spark of kindness or curiosity can light up a huge adventure."], ["SHINE", "🌟", "Stars shine by turning hydrogen gas into glowing light millions of miles away!"], ["GLINT", "💫", "A glint is a quick, bright flash of light bouncing off a jewel, mirror, or crystal."], ["JEWEL", "💎", "Diamonds are the hardest natural jewels on Earth — only another diamond can scratch one!"], ["PEARL", "🦪", "Pearls are the only gemstones made by living creatures — oysters coat a tiny grain in shiny layers!"], ["FROST", "❄️", "Jack Frost is a classic winter character who paints feathery ice patterns on chilly windows."], ["FLUTE", "🪈", "Magical flutes in folk tales can charm birds, butterflies, and even dancing clouds!"], ["SWANS", "🦢", "In Hans Christian Andersen's fairy tale, brave Elisa weaves nettle shirts to save her swan brothers."], ["CLOUD", "☁️", "A fluffy white cumulus cloud looks light as cotton candy, yet can weigh over a million pounds!"], ["WINGS", "🦋", "Butterfly wings are actually clear — their dazzling colors come from tiny shimmering scales!"], ["FABLE", "📖", "Enchanted fables remind us that cleverness and gentleness beat strength every time."], ["GLASS", "👠", "Cinderella's famous sparkling slippers were made of glass — and fit only her!"]]}, "foods": {"name": "Yummy Foods & Treats", "icon": "🍓", "tagline": "Sweet fruits, bakery goodies & tasty meals", "w4": [["CAKE", "🎂", "Ancient Greeks were among the first to put glowing candles on round birthday cakes!"], ["MILK", "🥛", "Milk is packed with calcium, which helps build super strong bones and teeth."], ["TACO", "🌮", "Americans eat more than 4.5 billion tacos every single year — crunchy or soft!"], ["PEAR", "🍐", "Pears actually ripen better AFTER they are picked from the tree!"], ["PLUM", "🟣", "When a sweet purple plum is dried in the sun, it turns into a chewy prune."], ["CORN", "🌽", "An ear of corn almost always has an even number of rows — usually 16!"], ["SOUP", "🥣", "People have been cooking warm, comforting soups for more than 20,000 years!"], ["RICE", "🍚", "There are over 40,000 different varieties of rice grown around the world — even purple rice!"], ["LIME", "🍋‍🟩", "Limes are heavier than lemons, so limes sink in water while lemons float!"], ["KIWI", "🥝", "A single fuzzy kiwi fruit packs even more vitamin C than a whole orange!"], ["BEAN", "🫘", "Cocoa beans aren't really beans — they're seeds from tropical pods that make chocolate!"], ["EGGS", "🥚", "You can tell if an egg is hard-boiled or raw by spinning it — boiled eggs spin fast and smoothly!"], ["ROLL", "🥐", "Warm cinnamon rolls get their sweet swirl from butter, brown sugar, and cinnamon spice."], ["MINT", "🌿", "Mint feels cool in your mouth because it gently tricks your tongue's cold sensors!"], ["OATS", "🥣", "Oats are whole grains that give you steady energy for school, reading, and playground fun."], ["NUTS", "🥜", "Fun kitchen twist: peanuts actually grow underground and belong to the bean family!"], ["CHIP", "🍪", "Chocolate chip cookies were invented by happy accident when chopped chocolate didn't melt away!"], ["SODA", "🥤", "The fizzy bubbles in sparkling soda are tiny pockets of carbon dioxide gas escaping."], ["TART", "🥧", "A fruit tart has a crisp buttery crust filled with custard and jewel-bright berries."], ["PIES", "🥧", "Apple pie became famous centuries ago — and apples actually float because they are 25% air!"], ["PITA", "🫓", "Pita bread puffs up in a hot oven, creating a built-in pocket ready to stuff with yummy fillings!"], ["WRAP", "🌯", "A rainbow veggie wrap lets you roll crunchy colorful toppings into one tidy handheld lunch."], ["TOFU", "🍲", "Tofu is made from soybeans and soaks up whatever yummy sauce or spices you cook it with!"], ["FLAN", "🍮", "Flan is a silky sweet custard topped with golden caramel sauce, loved in Spain and Latin America."]], "w5": [["PIZZA", "🍕", "The classic Margherita pizza was colored red, white, and green to match the Italian flag!"], ["APPLE", "🍎", "There are over 7,500 varieties of apples — it would take 20 years to taste one new kind each day!"], ["CANDY", "🍬", "Cotton candy was co-invented by a dentist — talk about a funny surprise!"], ["PEACH", "🍑", "Peaches belong to the rose family, just like strawberries, pears, and almonds!"], ["DONUT", "🍩", "Donuts have holes in the middle so the center bakes or fries evenly without staying gooey!"], ["BREAD", "🍞", "Tiny living yeast cells puff up bread dough by blowing millions of microscopic air bubbles."], ["PASTA", "🍝", "There are more than 350 pasta shapes in Italy — including butterflies (farfalle) and little ears!"], ["BERRY", "🍓", "Funny plant fact: strawberries have their seeds on the OUTSIDE — about 200 per berry!"], ["MANGO", "🥭", "Mangoes are called the 'King of Fruits' in India and are the most-eaten fresh fruit on Earth!"], ["GRAPE", "🍇", "Grapes come in green, red, purple, and even cotton-candy flavor — and dry into raisins!"], ["LEMON", "🍋", "Lemon trees can produce fruit all year round — up to 600 pounds of lemons per tree!"], ["MELON", "🍉", "Watermelon is about 92% water, which makes it the ultimate refreshing summer snack!"], ["HONEY", "🍯", "Real honey never spoils — archaeologists even found 3,000-year-old honey that was still edible!"], ["SUGAR", "🧁", "Maple sugar comes from sweet sap tapped from maple trees in early spring."], ["CREAM", "🍦", "Ice cream gets extra creamy when it's churned quickly so only tiny ice crystals form."], ["SALAD", "🥗", "The word 'salad' comes from the Latin word for salt — because Romans loved salted greens!"], ["TOAST", "🍞", "Toasting bread triggers a yummy chemical reaction that turns pale bread golden and nutty."], ["BAGEL", "🥯", "Bagels are the only bread boiled in water BEFORE baking — that's what makes them delightfully chewy!"], ["FUDGE", "🍫", "Fudge was supposedly invented in the 1880s when a baker accidentally 'fudged' a batch of caramel!"], ["COCOA", "☕", "Ancient Mayans treasured hot cocoa so much they called it the 'drink of the gods'."], ["SYRUP", "🥞", "It takes about 40 gallons of maple tree sap to boil down into just 1 gallon of maple syrup!"], ["CURRY", "🍛", "Curry blends cozy spices like turmeric, cumin, and coriander — no two family recipes are identical!"], ["SUSHI", "🍣", "The word 'sushi' actually refers to the tangy seasoned rice, not the fish or veggies!"], ["SCONE", "🫖", "Warm scones with jam and clotted cream are a favorite teatime treat in Famous Five books!"], ["CREPE", "🥞", "Crepes are paper-thin French pancakes that can be filled with strawberries, chocolate, or cheese!"], ["OLIVE", "🫒", "Olive trees can live for more than 1,000 years and still grow tasty olives every season."]]}, "nature": {"name": "Nature & Space", "icon": "🌙", "tagline": "Stars, planets, oceans, weather & trees", "w4": [["MOON", "🌙", "Because the Moon has no wind or rain, astronauts' footprints there will last for millions of years!"], ["RAIN", "🌧️", "Raindrops aren't actually tear-shaped — while falling, they look more like tiny hamburger buns!"], ["TREE", "🌳", "Trees talk and share nutrients underground through a giant network of friendly root fungi!"], ["WIND", "💨", "Wind happens when warm air rises and cooler air rushes in to take its place."], ["SNOW", "❄️", "Almost every snowflake has six delicate points, and no two snowflakes are exactly alike!"], ["LEAF", "🍃", "Leaves are green in summer because of chlorophyll, which captures sunlight to make tree food."], ["STAR", "🌟", "Our Sun is a medium-sized star — about 1 million Earths could fit inside it!"], ["LAKE", "🏞️", "The deepest lake on Earth, Lake Baikal, is over a mile deep and holds 20% of Earth's fresh water."], ["WAVE", "🌊", "Most ocean waves are pushed along by wind blowing across the water's surface."], ["ROCK", "🪨", "Pumice is a volcanic rock so full of tiny air bubbles that it actually floats in water!"], ["SAND", "🏖️", "Look at beach sand under a microscope and you'll see tiny colorful shells, corals, and crystals!"], ["HILL", "⛰️", "Rolling green hills are shaped gently over millions of years by rain, wind, and ancient glaciers."], ["SEED", "🌱", "Inside every tiny seed is a baby plant waiting patiently for water, warmth, and sunlight."], ["LILY", "🪷", "Giant Amazon water lily pads grow so wide and sturdy that a small child could sit on one!"], ["FERN", "🌿", "Ferns have been growing on Earth since long before dinosaurs even walked the planet!"], ["MOSS", "🪴", "Soft green moss has no real roots — it drinks raindrops directly through its tiny leaves."], ["BARK", "🪵", "A tree's bark acts like a cozy suit of armor, protecting the living wood inside."], ["POND", "🐸", "Even a small backyard pond can become a lively home for frogs, dragonflies, and water striders!"], ["TIDE", "🌊", "Ocean tides rise and fall twice a day because of the gentle pull of the Moon's gravity!"], ["DAWN", "🌅", "At dawn, sunlight travels through extra air, scattering blue light so the sky glows pink and gold."], ["MARS", "🪐", "Mars is called the Red Planet because its dusty ground is full of rusty iron!"], ["HAIL", "🌨️", "Hailstones grow inside tall storm clouds as gusts toss ice pellets up and down like elevators."], ["PEAK", "🏔️", "The highest mountain peak on Earth is Mount Everest — nearly 5.5 miles above the sea!"], ["ROOT", "🌱", "A big oak tree's underground roots can spread out twice as wide as its leafy branches!"], ["TWIG", "🌿", "Birds weave hundreds of tiny twigs together with mud and moss to build sturdy spring nests."]], "w5": [["CLOUD", "☁️", "High wispy cirrus clouds are made entirely of tiny sparkling ice crystals!"], ["EARTH", "🌍", "Earth is the only known planet with liquid oceans on its surface — and it zooms around the Sun at 67,000 mph!"], ["SUNNY", "☀️", "Sunlight takes about 8 minutes and 20 seconds to zip all the way from the Sun to Earth!"], ["OCEAN", "🌊", "Earth's oceans cover over 70% of our planet and hold underwater mountains taller than Everest!"], ["PLANT", "🪴", "Plants breathe in carbon dioxide and release fresh oxygen for humans and animals to breathe!"], ["RIVER", "🏞️", "The Nile and Amazon rivers stretch more than 4,000 miles across their continents!"], ["STORM", "⛈️", "Lightning is actually five times hotter than the surface of the Sun for a split second!"], ["SPACE", "🚀", "Outer space is completely silent because there is no air for sound waves to travel through."], ["COMET", "☄️", "A comet is like a giant cosmic snowball that grows a glowing tail when it nears the Sun!"], ["ORBIT", "🛰️", "The International Space Station orbits Earth 16 times a day — astronauts see 16 sunrises daily!"], ["VENUS", "🪐", "Venus spins backwards compared to almost every other planet, so the Sun rises in the west there!"], ["PLUTO", "❄️", "Dwarf planet Pluto has a giant bright heart-shaped glacier made of frozen nitrogen!"], ["BLOOM", "🌸", "Some desert wildflowers wait years for a single rainstorm, then bloom all at once in a rainbow!"], ["GRASS", "🌾", "Bamboo is actually the tallest grass in the world — some stalks grow 3 feet in a single day!"], ["BEACH", "🏖️", "Some tropical beaches have pink sand tinted by millions of tiny coral shells!"], ["WOODS", "🌲", "Walking in quiet woods helps people feel calmer, happier, and more creative."], ["SOLAR", "☀️", "Solar panels turn bright rays of sunshine directly into clean electricity!"], ["LUNAR", "🌕", "During a lunar eclipse, Earth's shadow turns the full Moon a gorgeous coppery red."], ["FIELD", "🌻", "Young sunflowers actually turn their heads to follow the Sun across the sky all day long!"], ["CREEK", "💧", "Babbling creeks get their cheerful sound from water bubbling over smooth rounded pebbles."], ["CORAL", "🪸", "Coral reefs look like colorful underwater rocks, but they are actually built by millions of tiny animals!"], ["DAISY", "🌼", "The name 'daisy' comes from 'day's eye' because daisies open in the morning sun and close at dusk!"], ["TULIP", "🌷", "Tulips keep growing even AFTER they are cut and placed in a vase of water!"], ["MAPLE", "🍁", "Maple tree seeds have little paper-like wings that spin like tiny helicopters when they fall!"], ["ACORN", "🌰", "Every giant, centuries-old oak tree started out as one little squirrel-favorite acorn!"], ["PETAL", "🌺", "Bright flower petals act like neon welcome signs inviting bees and butterflies to visit."]]}, "school": {"name": "School, Art & Music", "icon": "🎨", "tagline": "Painting, instruments, reading & learning", "w4": [["DRAW", "✏️", "Drawing helps your brain remember ideas almost twice as well as just writing them down!"], ["SONG", "🎶", "Our brains love catchy melodies — that's why singing the ABCs makes learning letters so easy!"], ["DESK", "🪑", "Old-fashioned wooden school desks had a little round hole at the top to hold an ink bottle!"], ["GLUE", "🧴", "Ancient people made early glue from tree sap and beeswax thousands of years ago."], ["QUIZ", "❓", "Fun quizzes act like a workout for your memory, making new facts stick even stronger!"], ["MATH", "➗", "Zero is a super important math invention — ancient Indian mathematicians gave it to the world!"], ["WORD", "💬", "The English language has over 170,000 words in use today, and new ones get added every year!"], ["PLAY", "🎭", "Putting on a classroom play lets you step into another character's shoes and tell a story live!"], ["DRUM", "🥁", "Drums are one of the very oldest musical instruments on Earth — found on every single continent!"], ["CLAY", "🏺", "Pottery clay starts soft and squishy, then turns rock-hard when baked in a super-hot kiln!"], ["LINE", "📐", "Every amazing painting and comic book starts with just a few simple pencil lines."], ["TEST", "📝", "Mistakes on practice quizzes are actually awesome — they show your brain exactly what to grow next!"], ["TUNE", "🎼", "A tune is a memorable pattern of high and low musical notes dancing together."], ["SING", "🎤", "Singing in a group actually helps people's heartbeats gently sync up and boosts happy moods!"], ["BEAT", "🪘", "The steady beat in music is like a song's heartbeat — you can clap or tap your toes right along!"], ["CLIP", "📎", "The classic twisty metal paperclip design hasn't needed to change in over 125 years!"], ["TAPE", "🩹", "Sticky tape was invented in 1930 and quickly became every young crafter's best friend!"], ["PLAN", "📋", "Writers and artists often sketch a quick plan before starting a big project."], ["IDEA", "💡", "Great ideas often pop up when you are daydreaming, doodling, or taking a walk outside!"], ["ARTS", "🎨", "Mixing just three primary paint colors — red, yellow, and blue — can create a whole rainbow!"], ["BELL", "🔔", "Before electric school bells, teachers rang a shiny brass handbell from the schoolhouse porch!"], ["MAPS", "🗺️", "A compass rose on a map shows North, South, East, and West — 'Never Eat Soggy Waffles'!"], ["CARD", "💌", "Handmade greeting cards with drawings and stickers are always the most treasured kind."], ["TEXT", "📖", "Textbooks, comics, and novels all use the same 26 letters arranged in endless magical ways!"], ["EDIT", "✏️", "Even the world's most famous authors edit and polish their stories many times before printing."]], "w5": [["PAINT", "🎨", "The world's oldest known cave paintings were drawn over 40,000 years ago with natural earth pigments!"], ["PIANO", "🎹", "A standard full-size piano has 88 keys — 52 white keys and 36 black keys!"], ["DANCE", "💃", "Honeybees actually do a little 'waggle dance' to tell hive-mates where the best flowers are!"], ["CHALK", "🖍️", "Real chalk is made from microscopic ancient ocean shells pressed together over millions of years!"], ["MUSIC", "🎵", "Music is called a universal language because people everywhere can feel a song's joy or calm."], ["PAPER", "📄", "Paper was invented in China nearly 2,000 years ago — and you can fold it into awesome origami!"], ["CLASS", "🏫", "Learning in class with friends lets you share different ideas and discover things together."], ["STUDY", "📖", "Taking short playful breaks while you study actually helps your brain lock in what you learned!"], ["WRITE", "✍️", "A single regular wooden pencil can draw a line 35 miles long or write around 45,000 words!"], ["LEARN", "🧠", "Every time you learn something new, your brain builds tiny brand-new connections!"], ["BRUSH", "🖌️", "Paintbrushes come in flat, round, and fan shapes — each one makes a totally different brushstroke!"], ["COLOR", "🌈", "Human eyes can see around 10 million different shades of color!"], ["SHAPE", "🔷", "Triangles are the strongest geometric shape — that's why bridges and towers are full of them!"], ["VIOLA", "🎻", "A viola looks like a violin's slightly bigger cousin and sings with a warm, cozy voice."], ["CHOIR", "🎶", "In a choir, high and low voices blend together in harmony to sound even richer than one voice."], ["TEMPO", "⏱️", "Tempo means how fast or slow a piece of music moves — 'Allegro' means lively and cheerful!"], ["STAGE", "🎭", "Theater actors wish each other 'break a leg' as a playful old tradition meaning good luck!"], ["CRAFT", "✂️", "Crafting with paper, yarn, and glue builds both imagination and super steady hands."], ["RULER", "📏", "Long ago, people measured length using body parts — like the width of a thumb or length of a foot!"], ["GLOBE", "🌎", "A spinning globe tilts at 23.5 degrees — just like our real Earth tilting as it orbits the Sun!"], ["SMART", "🌟", "Being smart isn't about knowing everything already — it's about staying curious and asking 'why?'"], ["BRAIN", "🧠", "Your amazing brain uses about 20% of your body's energy, even while you're sleeping!"], ["THINK", "💭", "Asking creative 'what if?' questions is how scientists, inventors, and storytellers think!"], ["SOLVE", "🧩", "Breaking a big tricky puzzle into small bite-sized steps makes it way easier to solve!"], ["COUNT", "🔢", "If you counted to one million non-stop, one number per second, it would take almost 12 days!"], ["CHART", "📊", "Sticker charts and colorful graphs turn numbers into pictures you can understand at a glance!"]]}, "colors": {"name": "Colors, Clothes & Sparkles", "icon": "🎀", "tagline": "Rainbows, outfits, jewels & dazzling style", "w4": [["PINK", "🩷", "Flamingos aren't born pink — they turn bright pink from the colorful food they eat!"], ["GOLD", "✨", "Real gold is so stretchy that one tiny ounce can be beaten into a super-thin sheet 100 feet wide!"], ["BLUE", "💙", "Blue is the rarest natural color in wild animals and flowers — which makes bluebirds extra special!"], ["GRAY", "🩶", "Soft silver-gray clouds mean tiny water droplets inside are getting ready to sprinkle rain."], ["CYAN", "🩵", "Cyan is a bright, tropical greenish-blue color used in color printers alongside magenta and yellow!"], ["TEAL", "🦚", "The color teal is named after a cute little duck that has a bright blue-green stripe by its eye!"], ["JADE", "💚", "Jade is a smooth, glowing green stone treasured for lucky carvings for thousands of years."], ["RUBY", "❤️", "A ruby is a brilliant red gemstone — and fun fact, rubies and sapphires are actually the same mineral!"], ["COAT", "🧥", "Cozy winter coats trap warm air close to your body like a fluffy personal cloud."], ["SHOE", "👟", "Right and left shoes used to be made the exact same shape until about 200 years ago!"], ["SOCK", "🧦", "People have worn cozy knitted socks for at least 1,600 years — ancient Egyptians wore split-toe socks!"], ["BELT", "🎀", "Colorful woven belts and sashes have decorated outfits all around the world for centuries."], ["VEST", "🦺", "A puffy vest keeps your middle super toasty while leaving your arms free for playground climbing!"], ["BOOT", "🥾", "Bright yellow rain boots turn every rainy sidewalk into a puddle-splashing adventure!"], ["CAPE", "🦸‍♀️", "Swirling capes are a staple for storybook heroes, royal princesses, and cozy winter tales."], ["LACE", "🤍", "Delicate lace patterns were originally woven by hand with dozens of tiny wooden bobbins!"], ["BOWS", "🎀", "Tying a neat bow uses the exact same clever loop knot on ribbons, gifts, and shoelaces!"], ["NEON", "🌟", "Neon colors look like they glow because they reflect extra ultraviolet sunlight right back at your eyes!"], ["TOTE", "👜", "A sturdy canvas tote bag is the ultimate library sidekick for carrying home a stack of books!"], ["SUIT", "🥋", "Astronauts wear a high-tech white spacesuit that keeps them warm, cool, and breathing in space!"], ["HATS", "👒", "Sun hats with wide brims shade your eyes and nose while looking stylish at the beach."], ["KNIT", "🧶", "Knitting turns one single long strand of cozy yarn into sweaters, mittens, and scarves!"], ["DYED", "🎨", "Tie-dye swirls are made by folding fabric with rubber bands before dipping it in rainbow dyes!"], ["GLAM", "✨", "A touch of sparkles, glitter, or a favorite ribbon can make any ordinary day feel extra festive!"], ["OPAL", "💎", "Opals are magical rainbow gems that flash dozens of shifting colors when you tilt them in the light!"], ["AQUA", "💧", "Aqua means 'water' in Latin and describes the sparkling turquoise hue of clear tropical seas."]], "w5": [["DRESS", "👗", "Twirly circle dresses spin out wide because their fabric is cut into a big full donut shape!"], ["SCARF", "🧣", "Knitting a striped scarf is a fun way to wear your favorite team or storybook house colors!"], ["BOOTS", "👢", "Rain boots, snow boots, and cowboy boots each have special soles built for different adventures."], ["PURSE", "👛", "Long before pockets were sewn into clothes, everyone carried tiny drawstring purses at their waist!"], ["SHIRT", "👕", "Did you know T-shirts got their name simply because when you lay one flat, it looks like a letter T?"], ["SKIRT", "🩰", "Ballet tutus can take up to 100 hours to sew and use layers of airy net called tulle!"], ["PANTS", "👖", "Pockets in pants are great for carrying cool pebbles, library cards, and secret clues."], ["JEANS", "👖", "Blue jeans were originally dyed with natural indigo plant dye and riveted with tiny copper buttons!"], ["SOCKS", "🧦", "Mismatched colorful socks are actually a celebrated fun trend on Crazy Sock Day at school!"], ["SHOES", "👟", "Sneakers got their funny name because their quiet rubber soles let you 'sneak' silently!"], ["GREEN", "💚", "Human eyes can tell apart more shades of green than any other color in the rainbow!"], ["WHITE", "🤍", "White sunlight is actually a secret mix of ALL the rainbow colors blended together!"], ["BLACK", "🖤", "Black absorbs almost all colors of light, which is why dark clothes feel warmer in the sun."], ["BROWN", "🤎", "Warm cozy brown is the color of tree bark, teddy bears, and yummy hot chocolate!"], ["CORAL", "🪸", "Coral is a cheerful pinkish-orange color named after vibrant tropical sea reefs."], ["LILAC", "💜", "Lilac is a soft, dreamy lavender shade named after sweet-smelling spring lilac blossoms!"], ["IVORY", "🤍", "Ivory is a warm, creamy shade of off-white — just like the cozy pages of a vintage storybook."], ["AMBER", "🧡", "Golden amber is fossilized ancient tree resin — sometimes preserving tiny prehistoric insects inside!"], ["PLAID", "🧣", "Plaid patterns are created by weaving criss-crossing colorful threads called tartans."], ["DENIM", "👖", "Denim fabric got its name from 'de Nîmes' — a town in France where the sturdy cloth was woven!"], ["BEADS", "📿", "People have been stringing colorful clay, glass, and shell friendship beads for over 100,000 years!"], ["SHAWL", "🧣", "A soft knitted shawl wraps around your shoulders like a wearable blanket while reading."], ["GLOVE", "🧤", "Mittens keep fingers slightly warmer than gloves because your fingers share cozy warmth inside!"], ["BERET", "🎨", "A soft round beret is a classic French cap famously worn by painters and artists."], ["SATIN", "🎀", "Satin ribbons feel super silky smooth because of a special weave that reflects lots of light."]]}, "sports": {"name": "Sports, Games & Playtime", "icon": "⚽", "tagline": "Active fun, playground games & team spirit", "w4": [["BALL", "⚽", "A classic soccer ball is stitched from 12 pentagons and 20 hexagons — just like a tiny dome!"], ["SWIM", "🏊‍♀️", "Swimming uses almost every single muscle in your body and makes you feel weightless like a dolphin!"], ["JUMP", "🦘", "A flea can jump 150 times its own height — that's like a kid leaping over a skyscraper!"], ["RACE", "🏁", "Relay races are all about teamwork — passing the baton smoothly is just as important as speed!"], ["KICK", "⚽", "Soccer players practice kicking with the inside of their foot for super accurate passes."], ["GOAL", "🥅", "Scoring a goal feels awesome — and cheering on a teammate who scores feels just as great!"], ["TEAM", "🤝", "Great teams mix different strengths: speedy runners, calm planners, and awesome encouragers!"], ["GAME", "🎲", "The oldest board game ever found is Senet from ancient Egypt — played over 5,000 years ago!"], ["BIKE", "🚲", "Riding a bicycle uses about 5 times less energy than walking the exact same distance!"], ["KITE", "🪁", "Kites were invented in China over 2,000 years ago — and some giant kites are shaped like dragons!"], ["SLED", "🛷", "Sleds glide smoothly over snow because the runners melt a microscopic layer of slippery water!"], ["DIVE", "🤿", "Olympic divers spin and tuck in mid-air to enter the pool with barely a tiny splash!"], ["YOGA", "🧘‍♀️", "Many kid-friendly yoga poses are named after animals — like Cat, Cow, Cobra, and Butterfly!"], ["GOLF", "⛳", "Golf balls have over 300 tiny dimples because dimples help the ball fly twice as far!"], ["HULA", "⭕", "Hula hooping takes rhythmic wiggles — and the world record is spinning over 200 hoops at once!"], ["HOOP", "🏀", "Basketball was invented in 1891 using two real peach baskets nailed to a gym balcony!"], ["DART", "🎯", "Soft magnetic darts are a fun rainy-day game that doubles as sneaky mental math practice!"], ["SKIP", "🪢", "Jumping rope for just 10 minutes gives your heart an awesome, bouncy workout!"], ["FLIP", "🤸‍♀️", "Gymnasts practice cartwheels, handstands, and flips on soft springy mats to build super balance."], ["SPIN", "⛸️", "Ice skaters spin faster when they pull their arms in close — that's real physics in action!"], ["HIKE", "🥾", "Going on a nature hike is like a real-life adventure quest full of cool leaves, bugs, and views!"], ["SURF", "🏄‍♀️", "Surfing started centuries ago in Polynesia, where riders carved sleek boards from tall trees."], ["WINS", "🏆", "Winning feels great, and learning something new when you lose is how champions get even better!"], ["FAST", "⚡", "The cheetah is the fastest land animal, zooming from zero to 60 miles per hour in three seconds!"], ["TAGS", "🏃‍♀️", "Freeze tag, shadow tag, and flashlight tag have been playground favorites for generations!"]], "w5": [["SKATE", "🛼", "Roller skates were invented in the 1700s by an inventor who wanted to 'ice skate' indoors!"], ["SWING", "🛝", "Pumping your legs on a playground swing uses clever physics to swing higher and higher!"], ["SLIDE", "🛝", "Smooth slides reduce friction so gravity zips you right down to the bottom with a giggle."], ["CHESS", "♟️", "Chess is over 1,500 years old, and there are more possible chess games than stars in the universe!"], ["GAMES", "🎮", "Playing board games and word games together is one of the best ways to exercise your brain!"], ["SPORT", "🏅", "Good sportsmanship means shaking hands, playing fair, and cheering for everyone's best effort."], ["TRACK", "🏃‍♀️", "An official running track is 400 meters around — four full laps equals about one mile!"], ["SCORE", "🎯", "In tennis, a score of zero is playfully called 'love' — likely from the French word for an egg!"], ["CATCH", "⚾", "Playing catch sharpens hand-eye coordination as your brain predicts the ball's curvy arc."], ["THROW", "🥏", "A spinning frisbee stays floating in the air because its curved rim acts like an airplane wing!"], ["CLIMB", "🧗‍♀️", "Indoor rock climbing is like solving a vertical puzzle using colorful handholds and footholds!"], ["CHEER", "📣", "A loud cheer from friends can genuinely boost a player's confidence and energy!"], ["COACH", "🧢", "A great coach helps players practice patiently, stay kind, and believe in themselves."], ["MEDAL", "🥇", "Fun Olympic fact: modern gold medals are mostly pure silver coated with shimmering gold!"], ["PRIZE", "🏆", "The very best prize in any game is the fun you had playing and the new skills you gained!"], ["MATCH", "🎾", "The longest tennis match in history lasted over 11 hours spread across three whole days!"], ["COURT", "🏀", "Basketball, tennis, badminton, and volleyball are all played on neatly lined courts."], ["PITCH", "⚾", "A baseball pitcher can grip the ball's red seams differently to make it curve in mid-air!"], ["SERVE", "🏐", "Every volleyball and tennis rally begins with a strong, focused serve over the net."], ["CYCLE", "🚴‍♀️", "Wearing a snug helmet whenever you cycle keeps your awesome brain safe on every ride!"], ["BOARD", "🛹", "Skateboards were first dreamed up in the 1950s by surfers who wanted to 'sidewalk surf' on land!"], ["CARDS", "🃏", "A standard deck of playing cards has 52 cards — one for each week in a whole year!"], ["BLOCK", "🧱", "Stacking wooden blocks teaches balance, symmetry, and how real engineers build tall towers!"], ["RELAY", "🏃‍♀️", "In a 4-person relay race, every single runner counts equally to cross the finish line."], ["KAYAK", "🛶", "Kayaks were invented by Arctic peoples thousands of years ago to glide swiftly through icy waters!"]]}}, "dict4": "abas2ba3e3r2ed3t2le3y2ri2ut1cai2ct2ed3s2he3y2id2me2ne2pt2re2tg3s2yl1dds2it2jt2vt2ze1ero3y1far1gar2cy2ed3e3s2ha2io2ma2og3n2ue1hem2oy1ide3s2ls2ms2rs3t3y1jar1kee2in1lae3r3s2ba3s2ee3s2ga2ky2ly2ms2oe3w2ps2so2to3s2um1mah2bo2en2id3e2mo2ok2ps2yl1nal3s3t2ew2il3m3s2kh2na2oa3n2ta3e3i3s2us1ped3s3x2ps2se1qua1rak2bs2ch3s2ea3s2ia3d3l2ks2ms3y2ts3y2um2vo2yl1sap2ci2hy2ia2ks2ps2sn3t2tr1tom3p2tn3y1uks2nt2ra2th3o1vdp2er2id2os3w1way2ed3s2ls2ns2ry1xed3s2il3s2le2on1yah2es2in1zan0baas2ba3e3y2ch3k3t2de2gs2ht2il3t2ke2ld3e3k3l3m2nc3d3e3g3i3k3s3t2ps2rb3d3e3f3k3m3n3s2se3h3k3s3t2te3h3s3t2ud2wd3l2ys1drm1ead3k3m3n3r3t3u2ck2ds2ef3n3p3r3s3t2gs2ll3s3t2ma2nd3s3t2rg3k3m2st2ta3h3s2vy2ys1ias2bb3l3s2ce2de3s2er2ff2ke2le3k3l2nd3e3s2og3l3s2rd3l3r2sk2te3s3t2ze1kcy1lab3g3h3t2dg2eb3d3w2ip2ob3c3g3t3w2ue3r2vd1oar3s3t2ba3s2ck2de3s3y2ga3s2il2la3d3e3l3o3t2mb2nd3e3g3k3y2ob3k3m3n3p3r3s3t2ps2ra3e3g3n3t2sh3k3s2th3s3t2ut2wl3s2xy2ys2zo1rad3e3g3n3s3t3w3y2ed3e3i3w2ie3g3m3o3s3t2os3w2ut1try1ubo3s2ck2ds2ff2gs2hl3r2lb3k3l2mf3p3s2nd3g3k3s3t2oy2rg3l3n3p3r3s3y2sh3k3s3t3y2ts2ys2zz1yes2re2te0cabs2de3i3s2fe3f2ge2in2ke3y2lf3k3l3m3x2me3p3s2nc3e3s3t2pe3o3s3t2rd3e3k3l3p3s3t2sa3e3h3k3t2te3s2ul3s2ve3y2ws2ys1eca2de3i2il2ll3t2nt2re3o3t2ss1had3i3m3p3r3t3w2ef3m3w3z2ge2ic3n3p3s3t2oc3n3p3u3w2ub3g3m1iao2ne2on2re2st2te3y1lad3m3n3p3w3y2ef3m3w2ii3p3t3x2od3g3p3s3t3y2ub3e2vi2xi1oal3t3x2bs2ca3o2da3e3s2ed2ff2gs2ho2if3l3n3r2ke2la3d3e3i3l3s3t3y2ma3b3e3m3p2nc3e3f3g3j3k3n3s3t3y2ok3l3m3p3s3t2pe3s3y2rd3e3f3k3m3n3p3r2sh3s3t2te3h3s2up2ve2wl3s2xa2ze3y1rab3g3m3w3y2ed3w2ib3m3t2op3w2ud3s3x1sch1ube3s2ds2ed3s2ff2ke2ll3m3t2ms2ps2rb3d3e3l3s3t2sk3p3s2te3s1wms1yan2ma3e2st1zar0dabs2ce2da3o3s2ff3t2go3s2hl3s2is2ks2le2me3p3s2ng3k2re3g3k3n3t2sh2ta3e3o2ub2wn3s2ys2ze1ded1ead3f3l3n3r2bs3t2cd3k3l3o2ed3m3p3r2ft3y2il2le3i3l2me3o3y2ne3s3t3y2pt2rv2sc3k2va2ws3y1how1iag3l3m2bs2ce3t2do2ed3s3t2ff2gs2ll2me3s2ne3g3k3o3s3t2pl3s2re3k3t2sc3h3k3t2ts3z2va3e1lvy1obs2ck3s2do2er3s2ff2ge3s2it2le3l3s3t2me2na3e3g3s2om3r2pa3e2ra3k3m3p3y2sa3e3h3s3t2te3h3s2ur2ve2wn2xy2ze3y1rab3g3m3t3w3y2ee3g3w2ip2op2ub3g3m2ys1uad3l2bs2ce3k3t2de3s2el3s3t2ff2ke2ll3y2ma3b3p2ne3g3k3s3t2os2pe2ro2sk3t2ty1yad2ed3r3s2ne0each2rl3n3s2se3t3y2ts2ve1bbs2on1ccl2ho3t2ol3n2ru2us1ddo3y2ge3y2it2uc1els1ffs2ts1gad2gs2os1ide1ked3s1lan2em3v2ks2ls2ms2se1mfs2ir3t2os2us1ncl3y2ds2gr2ol3w2vy1ons1pee2ic2os1ras2go3s2ne2rs2sh3t1spy2se1tas2ch2na2ui1uro1ven3r3s2il1wer3s1xam2ch3l2ec3s2it2on2po1yas2ed3r3s2ot2ra3e0face3t2de3o3s2ff2gs2il3n3r2ke2ll2me2ne3g3s2rd3e3l3m3o2sh3t2te3h3s2un3x2ve2wn2ys2ze1eal3r3t2ck2ds2ed3l3r3s3t2ll3t2me2nd3s2rn2ss3t2ta3e2ud1iat2bs2co2ef2fe2gs2la3e3l3m3o3s2nd3e3k3o3s2re3m3n3s2sc3h3t2ts2ve2zz1lab3g3k3m3n3p3t3w3x3y2ea3d3e3w3x3y2ip3t2oc3e3g3p3r3w2ub3e3x1oal3m2bs2es2gs3y2il3n2ld3k3l2nd3t2od3l3t2ps2ra3b3d3e3k3m3t2ul3r2wl2xy1rae3g3p3t3y2ee3q3t2ig3t2oe3g3m3w2ug1tps1uel2gs2ll2me3s3y2nd3k2rl3n3s3y2se3s2tz2zz1yke2rd0gabs3y2ds2ff2ga3s2in3t2la3e3l3s2mb3e3p3y2ng2pe3s2rb3s2sh3p2te3s2ud3r2ve2wd3k3p2ys2ze1ean3r2ed3k3s2ld3s2ms2ne3s3t3u2od3g3l3m2rm2st2ts2um1hat2ee1ibe2ft2gs2ld3l3t2mp2nk3s2rd3l3o3t2st2te3s2ve1lad3m2ee3n3y2ia3b3m2ob3m3p3w2ue3m3t1nat3w2us1oad3l3t2bo3s3y2ds2er3s2ld3f2ne3g3k2od3f3k3n3p2re3p3y2sh2th2ut2vt2wk3n2ys1rab3d3m3n3y2ee3p3w2id3g3m3n3p3t2og3k3t3w2ub3e3m1uac3n3r2ck2ff2ib2la3f3l3p2ms2nk3s2ru2sh3t2ts2vs2ys1yms2ps2re3o2ve0haaf3r2ck2de2ft2gs2ik3l3r2jj2ke3u2le3f3l3m3o3t2me3s2nd3g3k2rd3e3k3l3m3p3t2sh3p3t2te3h3s2ul2ve2wk3s2ys2ze3y1ead3l3p3r3t2ck2ed3l2ft2ir2ld3m3p2me3p3s2ns3t2rb3d3e3l3m3n3o3p3s2st2th2ws1gwy1ick2de2ed3s2gh2ke2la3l3t2ms2nd3g3s3t2ps2re2ss3t2ts2ve2ya1oar3x2bo3s2ck2ds2ed3r3s2gs2ke2ld3e3m3p3s3t3y2me2ne3g3k3s2od3f3k3p3t2pe3s2ra3n3t2se3p3t2ts2ur2ve2wl3s2ys1ubs2ed3s2ff2ge3s2la3k3l2mp3s2ng3k3t2rl3t2sh3k2ts1wan1yla2mn2pe3o0iamb1bex2id3s1ced3s2ky2on1dea3m3s2le3i3y2ol1ffy1lea3x2ia2ks2ls1mam2it2pf3i3s3v1nch3l3r3s2fo2it2ks3y2ly2ns2sp3t2ti3o3r2vt1ons2ta1ris2ks2on1sle2ms1tal2ch2em1wis1xia0jabs2ck2de2gs2il2mb3s2ne2pe2rl3s2to2va2ws2ys2zz1ean2ep3r3z2fe2hu2ll2rk2ss3t2ts1ibe3s2ff2gs2ll3t2nk3n3x2va3e3y1obs2ck2ey2gs2hn2in2ke2lt2ok2sh3s2ta3s2wl2ys1uba3e2do2gs2ju2ke2ly2mp2ne3k2ra3y2st2te3s0kadi2gu2if3l3n2ka3i2le3i2me3i2na2on2ph2rt2va2yo1cal1eas2ck2ef3k3l3n3p2gs2lp3t2no3s3t2pi3t2rf3n3o2to2ys1han3t1ibe2ck2ds2ef3r2ll3n3o3t2na3d3e3g3k3o2ps2sh3s3t2te3h3s2va2wi1nap3r2ee3w2it2ob3p3t3w2ur1oan2bo3s2el2hl2la3o2ok2ph2rs2to1ris1udo3u2na1yat2le0labs2ce3k3y2de3s3y2gs2ic3d3n3r2ke3h3y2ma3b3e3p3s2nd3e3g3k2ps2rd3i3k2se3h3s3t2te3h3i3s2ud2va3e3s2wn3s2ys2ze3y1ead3f3k3l3n3p3s2ch3t2ek3r3s3t2ft2gs2hr2is2ks2nd3o3s3t2ss3t2ts2va3y2wd2ys1gth1iar2ce3k2do3s2ed3f3n3s3u2fe3t2ke2lo3t3y2mb3e3n3o3p3y2ne3g3k3n3o3t3y2on2ps2ra3e2sp3t2te3h2ve1oad3f3m3n2be3o3s2ci3k3o2de2ft2ge3o3s3y2in2ll2ne3g2ok3m3n3p3s3t2pe3s2rd3e3n3y2se3s3t2ta3i3s2ud3p3r3t2ve2ws1uau2be2ce3k2do2es2ff2ge3s2ll3u2mp2ne3g3k2re3k2sh3t2te2xe1vii1wei1xii3v3x2vi1ynx2re2se0mace3h3s2de3s2ge3i3s2id3l3m3n2ke3o2le3l3m3t2ma3s2na3e3s3y2ps2ra3c3e3g3k3l3s3t2sc3h3k3s3t2te3h3s2ul3n2ws2xi2ya3o2ze3y1dse1ead3l3n3s3t2ch2ed3k3t2ga3s2ld3t2me3o3s2nd3e3u2ow2re2sa3h3s2ta3e2wl3s1frs1hos1ica3e3k3s2di2en2ff2ke2ld3e3f3k3l3o3s3t2me2nd3e3i3k3t3x2re3k3y2sc3o3s3t2te3t2ze1kay1oan3s3t2bs2ck2de3s2il2jo2ke2la3d3e3l3s3t3y2ms2ng3k3o2od3n3r3s3t2pe3s2ra3e3n3t2sh3s3t2te3h3s2ue2ve2ws2xa1tge1uch3k2ff2gs2le3l2mp2ng2on2re3k2se3h3k3s3t2te3s3t2zz1yna2th0naan2bs2ff2gs2if3l2me2os2pe3s2rc3d3k3y2tl2ut2ve3y2ys1eap3r3t2bs2ck2ed2on2rd2ss3t2ts2ut2vi2ws3t2xt1ibs2ce3k2de2ff2gh2ne2pa3s2si2ts1obs2ck2de3i3s2el3s2gs2il2lo2ma2ne2ok3n2pe2ri3m2se3h3y2te2un3s2va2wt1ubs2de2ke2ll2mb2ns2ts0oafs2ks2rs2st2th3s1bdt2ey2is3t2oe1dds2ea3s2or2yl1fay2fs1gee2le2re1hms1iks2ls3y2nk1kas3y2ra1leo3s2id3o2la1men3r2it1nce2es2ly2to2us2yx1ohs2ps2ze3y1pah3l2ed3n3s2ts2us1ral2bs2ca3h3s2dn3o2es2gy2ig2le2ts2yx2zo1ses1tic2to1uch2rs2st2ts2zo1val2en3r2um1wed3s2ls2ns1xen1yer3z0pace3k3t3y2ds2ge2id3l3n3r2le3l3m3p3s3y2ne3g3s3t2pa3s2ra3d3e3k3r3s3t2se3h3s3t2te3h3s2ve2wl3n3s2ys3t1eag3k3l3n3r3s3t2ba2ck3s2ed3k3l3n3p3r3s2gs2ke2lf3t2nd3g3s3t2on2ps2re3i3k3m3t3v2so3t2ts2ws1hat2ew2il3s3z2on3t2ys1ica3e3k3s2ed3r3s3t2gs2ka3e2le3i3l3y2mp2ne3g3k3s3t2on2pe3s2rn2sh3o2ta3h3s3y2zz1kwy1lan3t3y2ea3b2od3p3t3w3y2ug3m3r3s1ock3o2ds2em3t2go3y2ke3y2le3l3o3s3y2me3p3s2nd3e3g3s3y2od3f3h3l3n3r3s2pe3s2re3k3t2se3h3s3t3y2ts2uf3r3t1ram3t3u3y2ed3f3m3p3s3t3y2ig3m3v2oa3b3c3d3f3g3m3n3p3s3v3w3x1sia3d3s2st1ubl3s2ca3e3k2ds2ff2gs2ke2la3e3i3l3p3s2ma3p2ng3k3s3t3y2pa3s2re3i3l3r2sh2ts3t3z1wns1yas2re0qadi1oph1uad3g3i3y2es2id3n3p3t3z2od3t0race3k3y2ds2ff3t2ga3e3i3s2id3l3n2ke3i2le3l2mp3s2nd3g3k3t2ps3t2re2sh3p2ta3e3h3s2ve2ys2ze3z1cpt1ead3l3m3p3r2cd3k3t2dd3e3o3s2ed3f3k3l2fl3s3t2hi2in2ly2ms2nd3t2pp3s3t2sp3t2td3e3s2vs1hea3o3t2os1ial2bs2ce3h3k2de3s2el2fe3f3t2gs2le3l2me3s3y2nd3g3k2ot2pe3s2se3k2te2ve1oad3m3n3r2be3s2ck3s2de3s2es2il2le3l2mp2od3f3k3m3t2pe3y2se3y2ta3e3i3l3s2ue3p3t3x2ve2ws1ube3s3y2ck2dd3e2ed3s2ff2gs2in2le2mp3s2ne3g3s3t2se3h3k3t2th3s1yas0sack3s2fe2ga3e3o3s2id3l3n2ke2le3t2me2nd3e3g3k3s2ps2rd3i2sh3s2te3i2ve2ws2ys1cab3d3g3m3n3r3t2op3t3w2ud3p3t1eal3m3r3s3t2ch3s3t3y2ed3k3l3m3n3p3r3s2lf3l2mi2nd3e3s3t2pt2qq2re3f2ta3s3t2wn3s2xt1had3g3h3m3w3y2ed3r3s3w2im3n3p3v2mo2od3e3o3p3t3w2pt2tg2ul3n3t1ibs2ck3s2de2ft2gh3n2ka3e2ld3k3l3o3t2ma3p3s2ne3g3h3k3s2ps2re3s2te3s3u2ze1kat2eg3p3w2id3m3n3p3s3t2ol2ua1lab3g3m3p3t3w3y2ed3w2id3m3p3t2ob3e3g3p3t3w2ub3e3g3m3r1mew2og2ug1nag3p2ip3t2ob3g3t3w2ub3g1oak3p3r2ba3s2ck2da3s2fa3t2il2ke2la3d3e3o3s2ma3e2ne3g3s2on3t2ph3s2ra3b3e3i3n3t2ts2uk3l3p3r3s2wn3s1pae3m3n3r3s3t3y2ec3d3w2in3t3v2ot2ry2ud3e3n3r1tab3g3r3t3y2em3p3r3t3w2ge2ir2oa3b3p3r3w2ub3d3n1ubj3s2ch3k2dd3s2ed3r3s3t2it2lk2mo3p3s2ng3k3n3s2pp3s3t2ra3d3e3f3g3v2ss1wab3g3m3n3p3t3y2ig3m3z2ot2um1yce2nc3d3e2st0tabs2ce3h3k3o3t2da3s2el2gs2hr2il3n2ka3e2la3c3e3i3k3l2me3p3s2na3g3h3k3s2pe3s2re3n3o3p3s3t2sk3s2ts2us3t2ws2xa3i1bsp1eak3l3m3r3s3t2ch2ds2ed3m3n3s2ll3s2mp2nd3s3t2rf3m3n3r2st2th2xt1han3r3t3w2ee3m3n3w3y2in3s2ou2ru2ud3g3s1ick3s2de3y2ed3r3s2ff2ki2le3l3t2me2ne3g3s3t3y2ps2re2ti2zz1npk1oad2dy2ea3d3s2ff3t3u2ga3s2il2ke2la3d3e3l3u2mb3e3s2ne3g3s3y2ok3l3t2pe3i3s2re3i3n3r3s3t2sh3s2te3s2ur3t2wn3s2ys1rad3m3p3y2ee3k3s3t3y2ig3m3o3p2od3n3t3w3y2ue3g1tys1uba3e3s2ck2fa3f3t2gs2ms2na3e3s2rf3n2sh3k2ts3u1was2ee2ig3n3t2os1yke2pe3o3w2ro0ugly1lna1mps1ndo2is3t3v2to1pas2do2on1rea2ge2ic2ns2us1sed3r3s1vea0vacs2gi2il3n3r2le2mp2ne3g3s2pe2ra3s3y2sa3e3t2ts3u1eal2ep3r2il3n2la3d2na3d3t2rb3t3y2st2to3s1ial2be2ce2de2ed3r3s3w2ii2le2na3e3o2ol2sa3e2ta2va3e1oes2id2le3s3t2te2ws1ulg0wack2de3i3s2ft2ge3s2if3l3n3t2ke2le3k3l2me2nd3e3t2rd3e3m3n3p3s3t3y2sh3p3t2tt2ve3y2ws2xy2ys1eak3l3n3r2bs2ds2ed3k3n3p3r3s2ft2ir2ka2ld3l3t2nd3s3t2pt2re3t2st2ts1ham3p3t2ee3n3t3w3y2im3n3p3r3t3z2oa3m3p2up2ys1ick2de2fe2gs2ki2ld3e3l3t3y2mp2nd3e3g3k3o3s3y2pe2re3y2se3h3p3t2te3h3s2ve1kly1oad2es2gs2ke3s2ld3f2mb2nk3t2od3f3l3s2rd3e3k3m3n3t2ve2ws1rap2en2it1uss1ynd0xcii3v3x2vi1iii1ref1vii1xii3v3x2vi2xi3v0yaks2ms2ng3k2ps2rd3e3n2wl3n3p3s1eah3n3r3s2gg2ld3l3p2ns2ps2st2ti2ws1ids2pe3s1lem1obs2ga3h3i2ke2lk2ni2re3k2ur3s2wl1uan2ck2ks2le2ps2rt2zu1wis0zany2ps2rf1eal2bu2ds2es2ns2ro2st2ta1igs2nc3e3g2ps2ti3s1one3k2ol3m3n3s", "dict5": "aalii1baca4k3ft3mp3se4h3te2bes4y3ot2eam3le3ts2hor2ide3es2ler2mho2ode3hm3rt3ut3ve2use3ts3zz2ysm4s1cari2cel2erb2hed4s3oo2ids3ng4i2mes2ned2orn2red4s3id2ted3in3or2ute1dage3pt2dax3ed4r3le2ept2ieu3os3ts2man3en3in4t4x2obe3pt3re4n3wn2ult3st2zes1ecia2des2gis2rie3on1ffix2ire2oot3re3ul2rit2ter1gain3ma3pe3te3ve2ent2ger3ie3ro2ile3ng3os3st3ta2let4y3ow2one4y3ra2ree3ic3on1head1ided4r4s2led2med2oli2red3ts2sle2tch1kees3ne1lack3rm4y3te2bum2der3ol2eph3rt2gae4l3id4n3or2ias3bi3en3gn3ke3ve2kyd4l2lay3ee4y3ot4w4y3yl2oes3ft3ha3in3ne4g3of3ud2pha2tar3er3os2ula3ms1mahs3in3ss3ze2ber3it3le3os3ry2end4t2ice3de3go3ne4o3ss3ty2nio2ong3ur2ple4y2use1ncon2ear3le3nt2gel4r3le3ry3st2ile4s3ma4e3on3se2khs3le3us2nal4s3ex3oy3ul2oas3de3le3ns2ted4s3ic4q4s3re3sy2vil1orta1pace3rt2eak3ry2hid4s2ian3ng3sh2nea2ort2pel3le4y2ril3on2ses3is2ter3ly1quas1raks2bor2ced3ht2deb3or2eal4s3ca3na3te2gal3il3ol4n4t3ue2ias3el3ls3se2med4t3or2oid3ma3se2ras4y3is3ow2sed3is3on2tel3sy2ums1scot3us2dic2hed4n4s2ide2ked4r4w2pen4r3ic2sai4y3et3oc2ter3ir1tilt2las2man2oll3ms4y3ne4y2ria4p2tar3ic1udio4t2ger3ht3ur2lic3os2nts2ral4r4s3ic3um2tos2xin1vail3st2ens3rs4t2ian3on2oid4r3ws1wait3ke3rd4e3sh2ful2ing2ned2oke1xial3ls3ng3om2les2ons1yahs2ins1zide3ne2oic3le3te4h2ure0baaed2bas3el4s3ul2ccy3ks3on2dge3ly2gel3gy2hts2ils3rn3ts3za4e2ked4r4s2las3ds4y3ed4r4s3ks4y3ls4y3ms4y3sa2nal3ds4y3es3gs3jo3ks3ns2rbs3de4s3ed4r4s3fi4s3ge3ic4t3ks3ms4y3ns3on3re3ye2sal3ed4r4s3ic4l4n4s3ks3so3te2tch3ed4s3he4s3ik3on3ty2uds2wds4y3ls2yed3ou2zar1each3ds4y3ks3ms4y3no4s3rd4s3st3ts3us4t2bop2cks2del4w3im2ech3fs4y3ps3rs4y3ts2fit3og2gan4t3et3in3ot3um4n2ige3ng2lay3ch3ga3ie3le4s4y3ow3ts2mas2nch3ds4y3ne4y3to4s2ret3gs3ks3ms3ry3th3yl2set3om4t3ts2tas3el3hs3ta2vel3vy2zel1haji3ng1ialy2ble2cep2ddy3es4t2eld3rs2ffs3id2ght3ot2jou2ked4r4s2lbo3ge3ks3ls4y2mah3bo2nal3ds3es3ge4o2ome3ta2ped3od2rch3ds3ls3rs3th2ses3on2ter4s3ts4y1labs3ck3de3gs3hs3in3me3nd4k3re3se4t3te4s3ze2eak4r4t3bs3ed4p3nd3ss2imp3nd4g4i4k3ps3ss3tz2oat3bs3ck4s3gs3ke3nd3od4m4p3ts3wn4s4y2ued4r4s4t4y3ff3nt3rb4s4t3sh1oard4s4t3st3ts2bby2ded4s3ge2ffo2gey3gy3ie3le3on3us2ils3ng4k2las3es3ls3os3ts3us2mbe4s2nce3ds3ed4s3go4s3ks3ne4y3us3ze2oby3ed3ks3ms3ng4s3ps3rs3st3th4s4y3ze4y2rak4x3ed4r4s3ic3ne3on2sky3om4n3sy2tch3el3hy2ugh3le3nd3se3ts2vid2wed4l4r3ls3se2xed4n4r4s2yar3la2zos1race4h4t3ds3es3gs3id4l4n3ke3nd4t3sh4s3ts3ve4o3wl4n3xy3ys3ze2ead4k4m3de3ed3nt3ve3ws2ibe3ck3de3ef4r3gs3ll3ms3ne4g4k4y3sk3ts2oad3ch4k3il3ke3nc3od4k4m3se3th3wn4s2uin4t3me3nt3sh3te1ubal3ba2cko4s2ddy3ge2eno2ffo4s2ggy3le2hls2ild4t2lbs3ge4y3ks4y3la4s4y2mph4s4y2nch4o3gs3ks3ny3ts2oys2ran3bs3et3gh4s3in3ka4e3ls4y3ns4t3ps3ro4s4y3sa4e4t2sby3ed4s3hy3ks3ts4y2tch3eo3te4s4y3ut3yl2xom2yer1wana1ylaw2res2tes2way0cabal3by3er3in3le3ob2cao3he3ti2det3ge3re2fes3fs2ged4r4s4y2ird4n2ked4s2lks3la4s3ms3ve3yx2mel4o3po4s4y2nal3dy3ed4r4s3na4y3oe4n3so4t3to4s4y2ped4r4s3on4s3ut2rat3bs3ds3ed4r4s4t3go3ks3ny3ob4l4m3pi4s3ry3se3te4s3ve2sed4s3ks3te4s2tch3er3ty2uda3lk4s3se2ved4r4s3ie4l2wed1ease2cal3um2dar3ed4r4s3is2iba2leb3la4o4s3om2nse3to4s2orl2red4s3ia4c3os3ts2sar3ta1hads3fe4f3in4r3lk3mp3na4t3os3pe4s3rd4e4m4r4s4t4y3se4m3ts3ws2eap4t3ck3ek4p4r3fs3la3mo3rt3ss4t3vy3ws4y2iao3ck4o3de3ef3ld4i4l3mb4e4p3na4e4g4o4s3ps3rk4m4p4r3ts3ve4y2ock4s3ir3ke3li3mp3ok3ps3rd4e3se3ws2ron2ubs3ck3fa4f3gs3mp4s3nk3rl4n4r3te2yle3me1iaos2der2gar2lia2mex2nch2rca3ri2sco2ted4s2vet3ic4l1lack3de3im3mp4s3ng4k4s3ps3ro4y3sh4p4s3ve4i3ws3ys2ean4r4t3ek3fs4t3pe3rk3ws2ick3ff3mb4e3ne4g4k3ps2oak3ck3ds3gs3mb4p3ne4k3ps3se3th4s3ud4t3ve3wn3ys2ubs3ck3ed4s3mp3ng4k2vii2xii4v4x3vi1oach4t3ls4y3st3ti4s2bia3le3ra2cci3ky3oa4s2das3ed4r4s4x3on2eds2gon2hos2ifs3gn3ls3ns3rs2ked4s2las3ds3es4y3ic3ly3on4r3ts3za2mas3be4o4s3dg3er4s4t3fy3ic3ma3po4s2nch3do3ed4s3ga3ic3ks3ns3td4e4o4r2oed4e3ks3ls3mb3ps3ts2pal4y3ed4r4s3ra3se2ral3ds3ed4r4s3gi3ia3ks4y3ms3ns4u4y3ps3se2sec4t3ta4e4s2tes3ta2uch3gh3ld3nt3pe4s3rt3th2ven4r4s4t4y3in2wed4r3ls2xae3ed4s2yer3ly3pu2zen1raal3bs3ck3ft3gs3ke3mp4s3ne4k3pe4y3sh4s3te3ve3wl4s3ys3ze4y2eak4m3do3ed4k4l4p3me3pe4t3ss4t3ws2ibs3ck3ed4r4s3me4p3ne3sp2oak3ck3ft3ne4k4y3ok4n3ps3re3ss3up3wd4n4s3ze2uck3de3el4t3ft3mb4p3se4h4t2wth2ypt3st1ubby3eb4d4r4s3ic4t2ddy2ffs2ing2kes2lch3et4x3ls4y3ms3pa3ts2min2pel3id3pa2rbs3ch3ds4y3ed4r4s4t3ia4e4o3ls4y3ry3se3ve4y2sec3hy3ks3ps2tch3er4y3ie4n4s3ty3up1ycad3le2lix2mar4s3es2nic2sts2ton1zars0daces3ha2das3dy2ffy2gos2hls2ily3ry3sy2les3ly2man4r3es3ps2nce3dy3gs3io2red4r4s3ic3ky3ns3ts2ted4r4s3um2ube4s3nt2vit2wns2zed4s1ding1eals4t3ns3rs4y3th2bag4r3it3ts3ug4s4t2caf4l4y3ks3or4y3ry2dal2eds3ms3ps2fer3og3th2gas2ice3fy3gn3sm4t3ty2kko2lay3ft3is3ls3ta3ve2mit3ob4n4s3ur2nar3im3om3se3ts2pot3th2rby3iv3ma3ry2sex3ks2ter3ox2uce2vil2wan1hobi3le3ti3ws1ials3ry3zo2ced4r4s4y3ot3ta2dst2ets2ffs2ght3it2ked4s2lls4y2mer4s3ly2nar3ed4r4s3ge4o4s4y3ky3os3ts2ode2ppy3so2rer3ge3ks3ty2sco4s3hy3ks3tr2tch3sy3to4y2van4s3ed4r4s3ot3vy2wan2xie2zen3zy1obby3la3ra4o2cks2dge4y3os2ers2ffs2ges3go4y3ie3ma2ily3ng2lce3ed4s3ls4y3or3ts2med4s2nas3ee3ga4s3na4e3or3ut2oms3rs3zy2ped4r4s4y2rks4y3ms3ty2sed4s2ted4r4s3ty2ubt3ce3gh3ma3se2ves2wdy3el4r3ie3ns4y3ry3se2yen2zed4n4r4s1rabs3ff4t3gs3in3ke3ma4s3nk3pe3wl4n4s3ys2ead4m4r3gs3ss2ied4r4s3ft3ll3nk3ps3ve2oid4t3ll3ne3ol4p3ps3ss3ve3wn2ubs3gs3id3ms3nk3pe3se2yad3er3ly1uads3ls2cal4t3hy3ks4y3ts2ded4s2els3ts2ffs2kes2lia3ls4y3se2mbo3my3ps4y2nce3es3gs3ks3no2omo2ped4r4s3le3py2rra3st3um2sky3ts4y2tch2vet1warf2eeb3ll4t1yads2ers2ing2nes0eager3le3re2red3ls4y3ns3th2sed4l4s2ten4r2ves1bbed2ony1chos2lat1dema2ged4r4s2ict3fy3ts2uce4t1erie1ffed1gads2est2ged4r2ret1ider3os2ght2kon1ject1king1land3te2bow2der2ect3gy3mi2fin2ide3te2ope2ude3te2ver4s1mail2bay3ed4r3ow3us2cee2end3ry2irs3ts2mer4t2oji3te2pty1nact3te2ded3ow3ue2ema4y2gin2joy2nui2sue2ter3ry2voi4y1osin1pact2ees2hah3od4r2ics2och3de3xy1qual3ip4v1rase2ect2got2nes2ode3se2red3or2uct3go3pt1sker2say2ter3op1ther3ic3os3yl2nas2ude3is1uros1vade2ens4t3rt4y2ict3ls3te2oke1wers1xact3lt3ms2cel2eat3cs3rt2ile3ne3st3ts2ons2pat3el3os2tol3ra2ude3lt3rb1yras3ir0fable2ced4r4s4t3ts2ddy3ed4r4s3ge2ena2ffs2ils3nt3rs4y3th2ked4r4s3ir2lls3se2med2ncy3go4s3ny3on2qir2rad3ce4i4y3ed4r4s3ms2sts2tal3ed4s3ly3so3ty3wa2ugh3lt3na4s3ve2ves3or3us2wns2xed4s2yer2zed4s1ears3st3ts2cal3es3it2eds3ls3ze2ign3nt2lid3la4s4y3on3ts2mme3ur2nce3ds3ny2off2ral3ia3mi3ns4y3ry2sts2tal3ch3ed4s3id3or3us2uar3ds2ver2wer2yly1iats2ber2che4u3us2dge2efs3ld3nd3ry2fer4s3th4y2ght2lar3ch3ed4r4s4t3ls4y3ms4y3th3um2nal3ch3ds3ed4r4s3is3ks3ny2red4r4s3ms3ry3st3th2scs3hy3ts2tch3ly2ver4s2xed4r4s2zzy1jeld2ord1lack3gs3il4r3ke4y3me3nk4s3ps3re3sh4k3ts3ws4y3ys2eam4s3ck3er4s4t3sh3ws2ick3ed4r4s3ng4t3ps3rt3te4s2oat3ck4s3es3gs3ng3od4r3ps3ra4y3ss3ur4t3wn4s2ubs3es3ff3id3ke4y3me4p3ng4k3or3sh3te4y2yby3te1oals3ms4y2cal3us2ehn2ggy2ils3st2lds3ia4c4e4o3ks3ly2nts2ods3ls3ts4y2ray3by3ce3do4s3es3ge4o3ks3me4s3te4h4s4y3um2ssa4e2uls3nd4t3rs2vea2wls2xed4s2yer1rack3gs3il3me3nc4k3ps3ts3ud3ys2eak3ed4r4s3md3na3sh3ts2iar3ed4s3gs3ll3sk3th4z3ze4z2ock3gs3nd4s4t3re3sh4t3th3wn3ze2uit3mp2yer1ubsy2cus2dge2els2gal3gy3ue2lls4y2med4s2nds3gi4o3ks4y3ny2ran3ls3or3ry3ze4y2sed4e4s3il3sy3ty2ton2zzy0gabby3le2did2ffe4s2ily3ns3ts2lah4s3ea4s3ls3op2mba3ed4r4s3ic4n3ma4y3ps3ut2nef3gs3ja3of2ped4s3py2rbs3th2ses3ps3sy2ted4r4s3or2uds4y3ge3nt3rs3ss3ze4y2vel2wks4y3ps2yer2zed4r4s1eans3rs2cko2eks4y3se4t2lds3id2mma4y3ot2nes4t3ic4e4i4p4t3oa3re4o3ts3us2ode3id2rah3ms4y2sso2tup1hats3zi2ees2ost3ul2yll1iant2bed4r4s2ddy2fts2got3ue2lds3ls3ts2mel3me3ps4y2nny2pon2rds3ls4y3os3th4s2tes2ven4r4s2zmo1lace3de4s3ir3nd4s3re4y3ss3ze2eam4n3be3de3et3ns2ias3de3nt3tz2oam4t3be4s3ms3om3ry3ss3ve3ws3ze2ued4s4y3me3on3ts2yph1narl3sh3ts3ws2ome1oads3ls3ts2dly2ers2fer2ing2lds3em3fs3ly2nad3er3gs3if3ks3na3zo2ods4y3ey3fs4y3ks3ns3se4y2pak2ral3ed4s3ge3ps3se2ths3ta2uge3rd3ty2wan3ns2yim1rabs3ce3de4s3ft3il4n3ms3nd4s4t3pe4h3sp4s3te3ve4y3ys3ze2eat3be3ed4n4t3ps2ide4s3ef3ft3ll3me4y3nd4s3pe4s3st3th4s2oan4t3in3ks3om3pe3ss4z3ts3up4t3ve3wl4n4s2ubs3el4s3ff3me4p3nt1uaco3no4s3rd4s3va2cks2ess4t2ide3ld4e4t3se2lag4s3ch3es3fs3ls4y3ps2mbo3ma4y2nge4y3ky3ny2ppy2rge3us2shy3sy3to4s4y2tsy3ta4y2yed3ot1ypsy2ral3es3on4s3us2ved4s0habit2cek3ks2des3st2fiz3ts2iku3ls3rs4y2jes3ji2kes3im2lal3ed4r4s3ls3ms3on4s3ts3ve3wa2mal3es3my3za2nce3ds4y3gs3ks2ole2ply3py2rds4y3ed4m4s3ks3ms3ps4y3ry3sh3ts2sps3te4y2tch3ed4r4s2ugh3lm4s3nt2ven4r4s3oc2wed3ks3se2yed2zan3ed4l4r4s1dqrs1eads4y3ls3ps3rd4s4t3th4s3ve4y2der3ge2eds3ls2fts4y2irs3st2lix3lo3ms3ot3ps3ve2mal3ic4n2nce3ge3na3ry2rbs4y3ds3es3on3tz2ths2wed4r2xad3ed4r4s3yl1icks2ded4r4s2ghs4t2jab2ked4r4s2lls4y3ts3um2nds3ge4s3ny3ts2ppo4y2red4r4s2tch2ved4s1oard4s4y2bby3os2cks3us2ers2gan2ick3st2ked4s4y3ku3um2lds3ed4s4y3ly2med4r4s4y2ned4r4s4y3ks4y3or2och3ds3ey3fs3ks4y3ps3ts2ped4s2rah4l4s3de3me3ns3ol3se4t2sed4s3ta4s2tel3ly2ugh3nd3ri4s3se2vel4r2wdy3ls1ubby2ffs4y2ger2las3ks4y3ls2man3ic4d3or3ph4s4y3us2nch3ks4y3ts2rds3ls3ry3st3ts2sks4y3sy2tch1ydra4o2ena2ing2men3ns2oid2ped4r4s3ha3os2rax2son0iambi4s1chor2ier3ly3ng2ons2tus1deal4s2iom4t2led4r4s2ols2yll1gloo1hram1leac4l3um4s2iac3um2lus1mage4o3ms2bue2ide3ne2mix2pel4r3ly1nane3pt2box2ced3ur4s2def4x3ic4e3uc2ept3rt2fer3in4x3ra3th2gle3ot2ion2ked3le2lay3et2ner3it3th2org2put2set3tr2tel4r3is3ro2ure4n1octl2dic2nic2tas1rade3te2ked2ons4y2reg1sles4t2sei3ue2tle1tchy2ems1vied4s2ory1xtle1zard0jabot2cal3ks2ded4s2ggy2ils2kes2lap2mbs3my2pan3ed4r4s2tos2unt2wed2zzy1eans2bel2eps3rs2llo4s4y2mmy2nny2rid3ks4y3ry2sts2tty2wel1ibed4s2ffs4y2lts2mmy2ngo3ks3ni2ved4r4s4y1ocko4s2eys2hns2ins4t3st2ked4r4s4y2lly3ts4y2rum2ule3st2wls4y2yed1udge2gal3um2ice4y2jus2lep2mbo3ps4y2nco3ks3ta2pon2ral4t3el3or2tty0kafir2iak3ls2kis2lif4s3pa2nji3zu2ons2phs3ok3pa3ut2rat3ma3st3ts2sha2uri2vas2yak3os2zoo1ebab2dge2els3ns3ps2lly2naf3do3te2pis2rne2tch2vel2yed1haki3ns2eda3er2oum1iang2bes2cks4y2ddo2lls3ns3os3ts2nas3da4s3es3gs3in3ks4y3os2osk2ted4s3ty2wis1long3of2uge3tz1nack3ps3ve2ead3ed4l4s3ll4t2ife3sh3ts2obs3ck3ll3ts3ut3wn4s2url1oala3ns2bos2hls2ine2las2oks4y2pje2rma2ses2tos1raal3ft3it2ill2ona4e3on1udos3us3zu2kri2lak2rus1vass1yats2les3ix0label3or2ced4r4s3ks2ddu3ed4n4s3le2gan3er2ird4s3ty2ker4s3hs2mas3bs3ed4r4s3ia3ps2nai3ce3ds3es3ky2pel3in3se2rch3ds4y3es3ge4o3ks3um3va2sed4r4s3si4o3ts2tch3ed4r4x3he4i4s4y3ke3te2uds3gh2vas3ed4r4s2wns2xer3ly2yer3up2zar3ed4s1each3ds3fs4y3ks4y3ns3ps4t3rn3se4h4t3ve2dge2ech3ks3rs4y2fts4y2gal3es3gy3it2man3ma4e3on3ur2nds3is3to2one2per3ta2the3up2vee4l4r3in2wis2xer3is1iana3rd4s2bel4r3ra2cit3ks2dos2ege3ns2fer3ts2gan3er3ht2ked4n4r4s2lac3os3ts2mbo4s3ed4n4s4y3it3ns3os3ps2ndy3ed4n4r4s3go4s3in3ks3ts4y2ons2pid3py2sle3ps3ts2tas3er3he4o2ved4n4r4s3id3re1lama3no1oach3ds3fs3ms4y3ns3th2bar3by3ed4s2cal3ks3os3um4s2den4s3ge2ess2fts4y2gan3es3gy3ia4c4n3on4s2ins2lls4y2ner3ge4s2oby3ks3ms3ns4y3ps4y3se3ts2ped4r4s3py2ran3ds3is3ry2sel4r4s2tas3ic3to3us2ugh3is3pe3rs3se4y3ts2ved4r4s4y2wed4r3ly2yal1uaus2bed4s3ra2cid3ks4y3re2dic2ffa4s2ged4s2lls3us2men3ps4y2nar3ch3ge4i4s2pus2rch3ed4s4x3gy3id3ks2shy2tes2xes1weis1xvii1ying2mph2nch2res3ic2ses3in4s3sa2tic3ta0macaw3ed4s3ho3le3ro2dam3ly2fia2ges3ic3ma3us2ids3ls3ms3ns3ze2jor2ker4s3os2lar3es3ls3ts4y2mas3ba4o3ey3ma4y2nas4t3ed4s3ga4e4o4y3ia4c3ky3ly3na3or3se3ta3uf2ple2ras3ch4s3es3ge3ia3ka4s3ls4y3ry3sh3ts2ser3ks3on3sy3ts2tch3ed4r4s4y3in3te3zo2uls3nd3ve2ven3is2xed4s3im4s2ybe3or3st2zer4s1eals4y3ns4t4y3ts4y2cca2dal3ia4c2ets2iny2lds3ee3ic3on3ts2mes3os2nds3us2ows2rcy3es3ge3it3le3ry2sas3ic3ne3on3sy2tal3ed4r4s3ic4s3ro2wed3ls2zzo1icks3ro2ddy3ge3is3st2ens2ffs4y2ght2ked4s3va2lch3er4s3ia4t3ks4y3ls3os3ts2med4r4s3ic2nce3ds3ed4r4s3gy3im4s3ke4s3or3ts4y3us2red4s3in3th3za2sdo3er3sy3ts4y2ter4s3is3ts2xed4r4s1neme1oans3ts2cha4i3ks2dal3el4m4s2ggy3ul2hur2ils3re3st2kes2lal4r4s3ds4y3es3ls4y3ts2mmy2nad4s3de3ey3go3ks3te4h2och3ds4y3ed3ns4y3rs3se3ts2ped4r4s4y2ral4y3el4s3ns3on3ph3se2sey3sy2tel4s4t3hs4y3if3or3te4o2ues3nd4t3rn3se4y3th2ved4r4s3ie2wed4r2xie1ucin3ks4y3or3ro3us2ddy3ra2ffs3ti2ggy2jik2lch4t3es4y3la4s3ti2mmy3ps2nch3gs2ons2ral3ex3ks4y3re2sed4r4s3hy3ic3ky3sy3th4s4y2ted4r4s3ts2zak3zy1yall2col2nas2rrh2ths0naans2bob2cho3re2dir2evi2iad3fs3ls3ra3ve2ked4r3fa2med4r4s2nce4y3ny2pes3pe4y2rcs3ds3es3is3ky2sal3ty2tal3ch3es3ty2val4r3el4s3ig3vy2wab1eaps3rs3th2cks2eds4y2gus2igh2lly2per2ral3ds4y3ve4y2sts2tty2ume2ver3us2wel4r3ly3sy3ts2xus1gwee1icer3he3ks2dus2ece2ffy3ty2ght2hil2mbi4y2nes3ja3ny3on3th2pas3py2sei3us2ter3id3ro3ty2val2xed4s1obby3le4y2cks2dal3dy3es3us2els2how2ise4y2mad3en2nce3es4t2oks4y3ns3se2ria3ms3th2sed4s2tch3ed4s3um2uns2vae4s3el2way1ubby2der3ge2ked4s2lls2mbs3en3is2rse2tty1yala2lon2mph0oaken3um2red2ses3is3ts2ten3hs1beah3li3se3ys2its2jet2oes3li1ccas3ur2ean2her2ker2rea2tad4l4n3et2uli1dder3ly2eon3um2ium2ors1ffal3ed4r2ten1geed2ham2ive2led4r4s2res1hmic1iled4r2nks1kapi3ys2ras1lden4r3ie2eic4n3um2ive2las2ogy1masa2ber2ega3ns2its1nion2set2tic1ohed2mph2tid2zed4s1pahs3ls2ens3ra2ine4g3um2ted3ic1rals3ng3te2bit2cas2der2ead2gan2iel3on2lop2nis2ris1sier2mic1ther2tar3er1ught2nce2phe2sel3ts2tdo3ed4r3go3re3ta2zel3os1vals3ry3te2ens3rs4t2ine2oid3lo2ule1wing2let2ned4r1xbow2ide3me1zone0paced4r4s4y3ha3ks3ts2ddy3re2ean3on2gan3ed4r4s2ils3ns4t3rs3sa2led4o4r4s3ls4y3ms4y3sy2mpa2nda3ed4l4s3ga4s3ic3ne3sy3to4s2pal4s3er3py2ras3ch3ed4r4s4u3ka4s4y3ol3rs4y3se3ts4y3ve2sha4m3se3ta4e4s4y2tch3en4s3hs3in4o3ly3sy3ty2use2van3ed4s3id4s2wed3ls3ns2xes2yed4e4r1eace4h3gs3ks4y3ls3ns3rl4s4t3ty2bas2can3ks2dal2eks3ls3ns3ps3rs3ve2kan3es3oe2lts2nal3ce3ds3na4e4i4y2ons4y2ppy2rch3du3il4s3ks4y3ms3ry3se3vs2sky3os3to4s4y2tal3er3it3ty2wee3it1hage3se2eon2ial3sh2lox2one4s4y3to4s2ren2yla4e1iano2cks4y3ot3ul2ece3rs3ta4y2ggy2ing2kas3ed4r4s2laf3ch3ed4i4s3ls3ot2mps2nch3ed4s4y3gs3ko4s3na4y3on3ta4o4s3up2ons3us2ped4r4s3it2que2rog2ste2tas3ch3hs4y3on3ta2vot2xel3ie2zza1lace3ge3id4n4t3ne4k4s4t3sh4m3te4s4y3ya4s3za2ead4s4t3be4s3na2ica3ed4r4s2oce3ds3nk3ps3ts3ws3ys2uck3gs3mb4e4p4s4y3nk3sh3to1oach2cks4y2ddy2ems3sy3ts2gey3ge2ilu3nt3se2ked4r4s4y2lar3ed4r4s3io4s4t3ka3ls3yp4s2mes3my2nce4y3ds3es3gs2och3ds3ed3fs3hs3ka3ls3ns2pes3pa4y3up2rch3ed4r4s3gy3ky3ts2sed4r4s3it3se3ts2tto4y2uch3fs3lt3nd3rs3ts4y2wer2xes1rams3na4g4k3se3te4s3wn3ys2een3ps3sa4s3xy3ys2ice3de3ed4r4s3gs3me4o4p3nk4t3on4r3sm3vy3ze2obe3ds3em3fs3le3mo4s3ne4g3of3pr4s3se4y3ud3ve3wl4s3xy2ude3ne1salm2eud2haw2oas2ych1ubis2cka4s2dgy2ffs4y2ked4s3ka2las3ed4r4s3ls3ps4y3se2mas3ps2nch3gs4y3ks3ts2pae4l3il3py2ree4r3ge3ls3rs3se4y2shy2tto4s4y1wned1ygmy2lon2oid2res2xes3ie1zazz0qibla1ophs1uack3ds3ff3il3ke4y3le4m3nt3rk4t3sh4i4s3ys2ean3en4r3ll3rn4y3so4t3ue2ick3ds3et3ff3ll4t3ne4s4t3ps4u3re4k4t3te4s2oin4t3ta4e4h0rabbi3id2ced4r4s3ks3on2dar3ii4o4x3on2fts2gas3ed4s3ga3is2ids3ls3ns4y3se2jah3es2ked4r4s2les3ly2men3ie3ps2nce4h3dy3ee3ge4y3ks3ts2pid2red4r4s2sps4y2tal4n3ed4l4r4s3he3io3ty2ved4l4n4r4s3in2wer2yon2zed4e4s3or1each4t3ds4y3lm4s3ms3ps3rm4s3ta3ve2bec4l3id3us4t2cap3ce3on3ti4o3ur4t2dan3id3ly3ux3ye2eds4y3fs3ks4y3ls3st3ve2fer3it4x3ry3th2gal3ex2hab2ify3gn3ns3ve2jig2lax4y3ic2map3ex3it4x2nal3ds3ew3in3ts2org2pay3el3ly3ps3ro2ran3un2sat3et4w3in4t3ow3ts2tch3ie3ro4y2use2vel4t3ue2wed1heas3um2ino2omb2umb2yme1ials3nt3ta2ced4r4s3ks2der4s3ge4y2els2fer3fs3le3ts2ght3id3or2led4s3le4s2med4s2nds3gs3ks3se2ots2pen4r2sen4r4s3hi3ks4y2tes3zy2val3ed4n4r4s4t2yal1oach3ds3ms3ns3rs3st2bed4s3in3le3ot2cks4y2deo2ger3ue2ils4y2les3ls2man3eo3ps2nde4o2ods3fs3ks4y3ms4y3se4t3ts2ped4r4s2que2ses3in2tas3ls3or2ues3ge4h3nd3se4t3te4s2ved4r4s2wan3dy3ed4l4r2yal1ubel4s3le2che3ks2dds4y3er2ffs2gby2ing4s2led4r4s2mal3ba3en3my3or3ps2nes3gs3ic3ny3ts4y2pee2ral2ses3hy3ks3ts4y2ths3ty0saber3in3le3ot3ra2cks3ra2des3hu3ly2fer4s2gas3er4s3gy2hib2iga3ls3nt3th2ker4s2lad3ep4s3ly3mi3ol4n3pa3sa3ts4y3ve4o2mba4o3es4y2nds4y3er2pid3or3py2ran3ds3ge3is3ky3os2sin3sy2tay3ed4m4s3in3yr2uce4y3na3ry3te2ved4r4s3or4y3vy2wed4r2xes2yer1cabs3ds3gs3ld4e4p4y3mp4s3ns4t3pe3re4f4p4s4y3ts2end4e4t2hmo3wa2ion2off3ld3ne3op4t3pe3re4n3ur4t3wl4s2rag4m4p3ee4w3im4p3od4g3ub4m2uba3do4s3ff3ll4p3ps3rf3ta4e4s1eals3ms4y3rs3ts2bum2cco3ts2dan3ge4y3um2eds4y3ks3ls3ms3ps3rs2gno3ue2ine3se4m3ze2lah3ls2mis2nds3na3or3se3te2pal3ia3oy3ta4s2rai3er3fs3ge3if4n3ow3um3ve4o2tae3ts3up2ven4r2wan3ed4r2xts1hack3de4s4y3ft3gs3hs3ke4o4y3le4l4t3me4s3nk3pe3rd4e4k4p3ve3wl4m3ys2eaf4r3ds3en4p4r4t3lf4l3nd3wn4s2ied4r4s3ft3ll3ms3ne4s4y3ps3re4k4r4t3va4e4s2oal4t3ck3es3ne3ok4l4s4t3ps3re4t3te4s3ut3ve3wn4s4y2red4w3ub4g2uck3ns4t3sh3ts2yer3ly1ibyl2cko4s2ded4s3le2ege3ve2fts2ghs4t3il3ma3ns2kas2lds3ks4y3ls4y3os3ts4y3va2mar3ba2nce3es4w3ge4s3ks3us2red4n4s2sal3es3sy2tar3ed4s3us2xes3th4y2zar3ed4r4s1kald3te2ean3et3gs3in3lp3ps3ws2ids3ed4r4s3ff3ll3mp4s3nk4s4t3ps3rl4r4t3te4s3ve2oal3sh2uas3lk4l3nk1labs3ck3gs3in3ke3ms3ng4t3ps3sh3te4s4y3ve3ys2eds3ek4p4t3pt3ws2ice4k3de3er3me4s4y3ng4k3ps3ts2obs3es3gs3op3pe4s3sh3th4s3ws2ubs3ed4s3ff3gs3mp4s3ng4k3rp4s3sh2yly3pe1mack3ll4t3rm4t3sh3ze2ear3ll4t3ws2ile3rk3te4h2ock3gs3ke4o4y3lt3te2urf1nack3fu3gs3il3ke4y3ps3re4f4k4l3th2eak3ck3er2ick3de3ff3pe4s3ts2obs3gs3od4k4p4t3re4t3ts3ut3ws4y2ubs3ff3gs1oaks3ps4y3rs3ve2ber2cks3le2das2far4s3ta4y2ggy2ils2lan4r3do3ed4s3id3on4s3us3ve2mas2nar3de3es3gs3ic3ly3ny2oth4y2por3py2rbs3er4s3go3ry3ta4s3us2ugh3ks3ls3nd3ps4y3rs3se3th2wed4r1pace3de3hi3ke3ll3ms3ng4k4s3re4k4s3sm3te4s3wn3ys2eak4r3ck4s3ed3ll3nd4t3os3rm3ws2ica4e4y3ed4l4r4s3ff3ke4y3le4l3ne4s4y3re4y3te4s4z3vs2lat4y3it2oil3ke3of4k4l4n4r3re4t3ts3ut2rag4t4y3ee3ig4t3og3ue2uds3ed4s3me4y3rn4s4t3ta1quab4d4t4w3ib4d1ruti1tabs3cc4k3ff3ge4s4y3id4n4r3ke3le4k4l3mp3nd4e4g4k3ph3re4k4s4t3sh3te4s3ve3ys2dio2ead4k4l4m3ed4l4p4r3in3la4e3ms3no4t3ps3re4n3ts3ws2ich4k3es3ff3le4l4t3ng4k4t3pe3rk4s2oat3ck3ic3ke3le3ma4p3ne4y3od4k4l4p3pe4s3re4k4m4y3ss3up4t3ve3ws2rap4w4y3ep4w3ia4p3op4w4y3um4t2ubs3ck3ds4y3ff3ll3mp3ng4k4s4t3pa4e2yle4i1uave2cks3re2dor3sy2ede3ty2gar2ing4t3te4s2lci3fa3ks4y3ly2mac3ma3ps2nny3up2per3pl3ra2rah4l4s3ds3er3fs3ge4y3ly3ra2shi2tra1wabs3ge4s3in3le3mi4p3nk4s3ps3rd4m4t3sh3th4s3ys2ear4t3de3ep4t3ll3pt2ift3gs3ll3ms3ne4g4k3pe3rl3sh3zz2oon4p3rd4e4n3ts2ung1ycee2lph2ncs3od4p3th2rup2sop0tabby3es3la4e3oo4r2cet3he3it3ks4y3os2ffy3ia2iga3ls3nt2kas3en4r4s3in2las3er4s3ks4y3ly3on3uk4s2med4r4s3is3my3ps2ngo4s4y3ka4s3sy3to2pas3ed4r4s3ir4s2rdy3ed4s3ge3ns3os4t3ps3ry3si3ts4y2ser3ks3se3te4y2ter3ty2unt3pe2wny2xed4r4s3is3on2yra2zza1each3ks3ls3ms3rs4y3se3ts2chs4y2ddy2ems3ns4y3th2leg4x3ic3ls4y2mpo4s4t2nch3ds3et3ge3ia3ne4o3on4r3se3th4s2pee3id2rce3ms3ns3ra4y3se2sla3ta4s4y2ths3ra2xts1hane4k3ws2ebe3ca3es3ft3gn3ir3me3ol3re4m3se3ta3ws4y2ick3ef3gh3ll3ne4g4k4s3ol3rd2ole3ng3rn4p3se3us2ree4w3ob4e4w3um2uds3gs3ja3mb4p3nk3ya2yme1iara2bia2cal3ks2dal3ed4s2ers2ffs2ger3ht3on2lde3ed4r4s3ls3th4s2med4r4s3id2nct3ea4d4s3ge4s3ny3ts2psy2red4s2tan3ch3er3he3is3le2zzy1oads4y3st2day3dy2eas2ffs2gas2ile4s2kay3ed4n4s2lan4r3ls4y3us3yl2mbs3es2nal3ed4r4s3ga4s3ic3ne3us2ols3th4s2paz3ed4e4r4s3ic3og2que2rch3ii3rs3se4k4o3te4s3us2tal3ed4m4r4s2uch3gh3rs3ts2wed4l4r3ns2xic4n2yed1race4k4t3de3il4n4t3mp4s3ns3ps3sh4s3ve3wl3ys2ead4s4t3ed4n4s3ks3nd3ss3ws3ys2iad4l3be3ce4k3ed4r4s3ke3ll3ms3ne3os3pe4s3te2oat3ll3mp3na4s3op3pe3th4s3ut3ve3ws3ys2uce4k3ed4r4s3gs3ll4y3mp3nk3ss4t3th2yma3st1ubal4s3by3ed4r4s2cks2fts4y2lip3le2mid3my3or2nas3ed4r4s3ic3ny2ple2que2rbo3fs4y3ns3ps2shy3ks2tor3ti4y3us2xes1wain3ng2eak3ed4n4t3rk4p2ice3gs3ll3ne4k4s3rl3st3ts3xt1ying2kes2pal3ed4s3os2ros0udder1hlan1kase1lcer2ema2nae4r2tra1mbel4r3ra2iak2ped1napt3rm4y2bar3id3ox2cap3le3ut2der3id3ue2fed3it4x2ify3on3te4s4y2jam2lay3it2man3et2peg4n3in2rig2say3et4x2tie4l2wed3on2zip1pend2ped4r2set1rban2edo2ged4r4s2ial3ne1sage2ers2her2ing2ual3rp4y1teri2ile2ter1veas2ula0vagal3ue4s2les4t3id3or3se3ue3ve2mps4y2nda3es2ped4s3id3or2ras3ia4x3us3ve2ses3ts4y2tic2ult3nt1edic2eps3rs4y2gan3es2ils3ns4y2lar3ds3um2nae4l3ds3ge3in3om3ts3ue4s2rbs3ge3sa4e4o4t3tu3ve2sta4s2tch3er2xed4s1ials3nd2bes2car3ed4s2deo2ews4y2gil3or2ler3la4i2men2nes3ic3yl2ola4s2per2ral3eo3ga3tu3us2sas3ed4s3it3or3ta2tae4l3ta2vas3id2xen1ocab4l2dka2gue2ice3ds3la4e2lar3es3ts3va2mer3it2ted4r4s2uch3ge2wed4l4r1ying0wacke4o4s4y2ded4r4s3ge3is2fer3ts2ged4r4s3on2hoo2ifs3ls3ns3st3ts3ve2ked4n4s2ldo3ed4s3ks3ls4y3tz2nds3ed4s3ly3na3ts2rds3es4z3ms3ns3ps3ts4y2shy3ps3te2tch3er3ts2ved4r4s2xed4n4s2zoo1eald4s3ns3rs4y3ve2bby3er2dge2eds4y3ks3ns4y3ps4y3st2fts2igh3rd4s2kas2lds3ls4y3sh3ts2nch3ds2rsh2tly1hack3le3ms3ps3rf3ts2eal4t3el4n3lk4m4p3ns3re3ts2ich3ff3le3ms3ne4s4y3ps4t3rl4s3sh4k4t3te4s4y2ole3mp3op3ps3rl3se4o2sle2ups1icks2den4r4s3ow3th2eld2ght2kis2lds3ed4s3ls4y3ts2mps4y2nce4h3ds4y3ed4s3gs3ks3os3ze2ped4r4s2red4r4s3ra2sed4r4s3ps4y2tch3he4y3ty2ved4s2zen1oald2dge2ken2lds3fs2man3bs3en2nks4y2ods4y3ed4r3fs3ls3ps3zy2rds4y3ks3ld3ms4y3ry3se4t3th2uld3nd2ven2wed1rack3ps3th2eak3ck3ns3st2ing3st3te4s2ong3te4h2ung2yer3ly1urst2ssy0xcvii1ebec2nia3on2ric3ox1refs1term1viii1xiii2vii2xii4v4x3vi1ylem3ol0yacht2hoo2kka2men2nks2pok4n3py2rds3ns2wed3ls3ns3ps1eahs3ns3rn4s3st2ggs2lls3ps2nta2ses2tis1ield2kes1obbo2del3le2gic4s2ked4l4s2lks2nks2ung3rs3th2wls1ucca3ky2kky2lan2mmy2rts0zaire2mia2ppy2rfs2yin2zen1ebec3ra3us2ros2sts4y2tas1ibet2lch2ncs3es3gs4y2ppy2tis1loty1onal3ed4s2oid3ms2rch3il"};
+
+    /* =========================================================
+       DICTIONARY UNPACKER
+       ========================================================= */
+    function unpackDict(packed, len) {
+      const set = new Set();
+      if (!packed || packed.length < len) return set;
+      let prev = packed.slice(0, len);
+      set.add(prev);
+      let i = len;
+      const n = packed.length;
+      while (i < n) {
+        const p = packed.charCodeAt(i) - 48;
+        i += 1;
+        const rem = len - p;
+        const w = prev.slice(0, p) + packed.slice(i, i + rem);
+        i += rem;
+        set.add(w);
+        prev = w;
+      }
+      return set;
+    }
+
+    const DICT_4 = unpackDict(GAME_DATA.dict4, 4);
+    const DICT_5 = unpackDict(GAME_DATA.dict5, 5);
+
+    const TOPIC_ORDER = ["books", "animals", "magic", "foods", "nature", "school", "colors", "sports", "mix"];
+
+    const THEMES = [
+      { id: "storybook", icon: "🪄", short: "Magic" },
+      { id: "woodland",  icon: "🌿", short: "Woodland" },
+      { id: "rainbow",   icon: "🌈", short: "Rainbow" }
+    ];
+
+    const STICKERS = [
+      { id: "first_win",      icon: "🌟", name: "First Spark",       desc: "Solve your very first word",               check: s => s.totalWins >= 1 },
+      { id: "books_1",        icon: "🦉", name: "Bookworm Owl",      desc: "Solve a word in Books & Adventures",       check: s => topicSolveCount(s, "books") >= 1 },
+      { id: "books_5",        icon: "🔍", name: "Mystery Club Ace",  desc: "Solve 5 words in Books & Adventures",      check: s => topicSolveCount(s, "books") >= 5 },
+      { id: "animals_1",      icon: "🐼", name: "Critter Friend",    desc: "Solve a word in Animals & Pets",           check: s => topicSolveCount(s, "animals") >= 1 },
+      { id: "magic_1",        icon: "🧚", name: "Fairy Starlight",   desc: "Solve a word in Magic & Fairy Tales",      check: s => topicSolveCount(s, "magic") >= 1 },
+      { id: "foods_1",        icon: "🧁", name: "Sweet Baker",       desc: "Solve a word in Yummy Foods & Treats",     check: s => topicSolveCount(s, "foods") >= 1 },
+      { id: "nature_1",       icon: "🪐", name: "Stargazer",         desc: "Solve a word in Nature & Space",           check: s => topicSolveCount(s, "nature") >= 1 },
+      { id: "school_1",       icon: "🎨", name: "Creative Artist",   desc: "Solve a word in School, Art & Music",      check: s => topicSolveCount(s, "school") >= 1 },
+      { id: "colors_1",       icon: "👑", name: "Sparkle Stylist",   desc: "Solve a word in Colors & Clothes",         check: s => topicSolveCount(s, "colors") >= 1 },
+      { id: "sports_1",       icon: "🏆", name: "All-Star Champ",    desc: "Solve a word in Sports & Playtime",        check: s => topicSolveCount(s, "sports") >= 1 },
+      { id: "mix_1",          icon: "🎲", name: "Surprise Explorer", desc: "Solve a word in Surprise Mix",             check: s => (s.mixWins || 0) >= 1 },
+      { id: "daily_1",        icon: "📅", name: "Daily Detective",   desc: "Complete a Daily Mystery Word",            check: s => Object.keys(s.dailyDone || {}).length >= 1 },
+      { id: "streak_3",       icon: "🔥", name: "3-in-a-Row Star",   desc: "Reach a 3-win streak",                     check: s => s.bestStreak >= 3 },
+      { id: "streak_5",       icon: "☄️", name: "Supernova Streak",  desc: "Reach a 5-win streak",                     check: s => s.bestStreak >= 5 },
+      { id: "five_letter",    icon: "🚀", name: "5-Letter Hero",     desc: "Solve a 5-letter Challenge word",          check: s => (s.wins5 || 0) >= 1 },
+      { id: "fast_solve",     icon: "⚡", name: "Lightning Mind",    desc: "Solve a puzzle in 2 tries or fewer",       check: s => (s.fastWins || 0) >= 1 },
+      { id: "four_topics",    icon: "🗺️", name: "World Explorer",    desc: "Solve words in 4 different topics",        check: s => countSolvedTopics(s) >= 4 },
+      { id: "twenty_wins",    icon: "🌈", name: "WordQuest Legend",  desc: "Solve 20 puzzles in total",                check: s => s.totalWins >= 20 }
+    ];
+
+    const WIN_CHEERS = [
+      "Brilliant, Zoya!",
+      "Magical Spelling!",
+      "Super Detective!",
+      "You Cracked It, Zoya!",
+      "Way to Go, Zoya!",
+      "Spectacular Job!",
+      "WordQuest Champion!"
+    ];
+
+    /* =========================================================
+       STORAGE & PERSISTENT STATE
+       ========================================================= */
+    const STORAGE_KEY = "zoyas_wordquest_v1";
+
+    function defaultState() {
+      return {
+        theme: "storybook",
+        soundOn: true,
+        highContrast: false,
+        wordLen: 4,
+        stars: 0,
+        totalWins: 0,
+        wins5: 0,
+        mixWins: 0,
+        fastWins: 0,
+        streak: 0,
+        bestStreak: 0,
+        solvedByKey: {},     // e.g. "books_4": ["WAND", "CLUE"]
+        dailyDone: {},       // e.g. "2026-12-15_4": { won: true, word: "WAND" }
+        unlockedStickers: [] // sticker ids
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch (_) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_) { /* ignore sandbox storage restrictions */ }
+    }
+
+    function topicSolveCount(s, tid) {
+      const a = (s.solvedByKey[tid + "_4"] || []).length;
+      const b = (s.solvedByKey[tid + "_5"] || []).length;
+      return a + b;
+    }
+
+    function countSolvedTopics(s) {
+      return ["books", "animals", "magic", "foods", "nature", "school", "colors", "sports"]
+        .filter(tid => topicSolveCount(s, tid) >= 1).length;
+    }
+
+    let appState = loadState();
+
+    /* =========================================================
+       WEB AUDIO SYNTHESIZER (100% Offline Gentle Chimes)
+       ========================================================= */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!appState.soundOn) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.09, type = "sine", vol = 0.08, delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    const sfx = {
+      tap()     { playTone(520, 0.055, "triangle", 0.06); },
+      back()    { playTone(360, 0.06, "triangle", 0.05); },
+      invalid() { playTone(210, 0.11, "sine", 0.08, 0); playTone(185, 0.14, "sine", 0.08, 0.09); },
+      flip(state, idx) {
+        const d = idx * 0.11;
+        if (state === "correct") playTone(660 + idx * 40, 0.13, "triangle", 0.08, d);
+        else if (state === "present") playTone(510 + idx * 20, 0.11, "triangle", 0.065, d);
+        else playTone(310, 0.08, "sine", 0.045, d);
+      },
+      win() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.24, "triangle", 0.1, i * 0.09));
+      },
+      sticker() {
+        [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => playTone(f, 0.2, "sine", 0.08, 0.35 + i * 0.08));
+      },
+      gentleEnd() {
+        playTone(440, 0.18, "sine", 0.06, 0);
+        playTone(392, 0.24, "sine", 0.06, 0.16);
+      }
+    };
+
+    /* =========================================================
+       CONFETTI ENGINE (Canvas + Reduced-Motion Safe)
+       ========================================================= */
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const cctx = confettiCanvas.getContext("2d");
+    let confettiParticles = [];
+    let confettiRaf = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const colors = ["#7c3aed", "#ec4899", "#f59e0b", "#1fa35b", "#38bdf8", "#fb7185", "#a78bfa"];
+      confettiParticles = [];
+      for (let i = 0; i < 110; i++) {
+        confettiParticles.push({
+          x: window.innerWidth * (0.2 + Math.random() * 0.6),
+          y: window.innerHeight * 0.35 + (Math.random() - 0.5) * 80,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -Math.random() * 11 - 4,
+          size: 6 + Math.random() * 7,
+          color: colors[i % colors.length],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          life: 1
+        });
+      }
+      if (confettiRaf) cancelAnimationFrame(confettiRaf);
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      let alive = 0;
+      for (const p of confettiParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.vx *= 0.99;
+        p.rot += p.vrot;
+        p.life -= 0.011;
+        if (p.life > 0 && p.y < confettiCanvas.height + 30) {
+          alive++;
+          cctx.save();
+          cctx.globalAlpha = Math.max(0, p.life);
+          cctx.translate(p.x, p.y);
+          cctx.rotate(p.rot);
+          cctx.fillStyle = p.color;
+          cctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+          cctx.restore();
+        }
+      }
+      if (alive > 0) confettiRaf = requestAnimationFrame(animateConfetti);
+      else cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+
+    /* =========================================================
+       WORDLE EVALUATION (Exact Two-Pass Duplicate Handling)
+       ========================================================= */
+    function evaluateGuess(guess, target) {
+      const len = target.length;
+      const result = new Array(len).fill("absent");
+      const counts = {};
+      for (let i = 0; i < len; i++) {
+        if (guess[i] === target[i]) {
+          result[i] = "correct";
+        } else {
+          counts[target[i]] = (counts[target[i]] || 0) + 1;
+        }
+      }
+      for (let i = 0; i < len; i++) {
+        if (result[i] === "correct") continue;
+        const ch = guess[i];
+        if (counts[ch] > 0) {
+          result[i] = "present";
+          counts[ch] -= 1;
+        }
+      }
+      return result;
+    }
+
+    /* =========================================================
+       DAILY MYSTERY WORD & TOPIC POOL HELPERS
+       ========================================================= */
+    function getLocalDateKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function getFormattedDate() {
+      try {
+        return new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+      } catch (_) {
+        return getLocalDateKey();
+      }
+    }
+
+    function getAllCuratedEntries(len) {
+      const key = len === 4 ? "w4" : "w5";
+      const all = [];
+      for (const tid of ["books", "animals", "magic", "foods", "nature", "school", "colors", "sports"]) {
+        const t = GAME_DATA.topics[tid];
+        for (const [word, emoji, fact] of t[key]) {
+          all.push({ word, emoji, fact, topicId: tid, topicName: t.name, topicIcon: t.icon });
+        }
+      }
+      return all;
+    }
+
+    function getDailyPuzzle(len) {
+      const dateStr = getLocalDateKey();
+      const pool = getAllCuratedEntries(len);
+      // Simple deterministic hash from dateStr + len
+      let hash = 2166136261;
+      const seed = `${dateStr}-wordquest-${len}`;
+      for (let i = 0; i < seed.length; i++) {
+        hash ^= seed.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const idx = Math.abs(hash) % pool.length;
+      return { dateStr, dailyKey: `${dateStr}_${len}`, entry: pool[idx] };
+    }
+
+    function pickNextWord(topicId, len, avoidWord = null) {
+      const key = len === 4 ? "w4" : "w5";
+      let pool = [];
+      if (topicId === "mix") {
+        pool = getAllCuratedEntries(len);
+      } else {
+        const t = GAME_DATA.topics[topicId];
+        pool = t[key].map(([word, emoji, fact]) => ({
+          word, emoji, fact, topicId, topicName: t.name, topicIcon: t.icon
+        }));
+      }
+
+      const solvedKey = `${topicId}_${len}`;
+      const solvedSet = new Set(appState.solvedByKey[solvedKey] || []);
+      let candidates = pool.filter(e => !solvedSet.has(e.word) && e.word !== avoidWord);
+
+      if (candidates.length === 0) {
+        // Completed all words in this topic! Allow replaying cleanly
+        candidates = pool.filter(e => e.word !== avoidWord);
+        if (candidates.length === 0) candidates = pool;
+      }
+
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    /* =========================================================
+       ACTIVE ROUND STATE
+       ========================================================= */
+    const MAX_ROWS = 6;
+    let round = {
+      topicId: "books",
+      isDaily: false,
+      dailyKey: null,
+      len: 4,
+      entry: null,
+      row: 0,
+      col: 0,
+      grid: [],       // array of strings (rows)
+      keyStates: {},  // letter -> "correct" | "present" | "absent"
+      locked: false,
+      over: false
+    };
+
+    /* =========================================================
+       TOAST & SCREEN READER HELPERS
+       ========================================================= */
+    function showToast(msg, ms = 2100) {
+      const host = document.getElementById("toastHost");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      host.innerHTML = "";
+      host.appendChild(el);
+      document.getElementById("srStatus").textContent = msg;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.remove(); }, ms);
+    }
+
+    /* =========================================================
+       RENDER HEADER, THEME, HOME SCREEN
+       ========================================================= */
+    function applyTheme(themeId) {
+      appState.theme = themeId;
+      document.body.dataset.theme = themeId;
+      document.body.classList.toggle("high-contrast", !!appState.highContrast);
+
+      const t = THEMES.find(x => x.id === themeId) || THEMES[0];
+      document.getElementById("themeIcon").textContent = t.icon;
+      document.getElementById("themeShortLabel").textContent = t.short;
+
+      document.querySelectorAll("[data-set-theme]").forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.setTheme === themeId));
+      });
+      saveState();
+    }
+
+    function updateHeader() {
+      document.getElementById("hdrStars").textContent = appState.stars;
+      document.getElementById("hdrStreak").textContent = appState.streak;
+      document.getElementById("soundIcon").textContent = appState.soundOn ? "🔊" : "🔇";
+      document.getElementById("hcSwitch").setAttribute("aria-checked", String(!!appState.highContrast));
+    }
+
+    function renderHome() {
+      const len = appState.wordLen;
+      document.getElementById("len4Btn").setAttribute("aria-pressed", String(len === 4));
+      document.getElementById("len5Btn").setAttribute("aria-pressed", String(len === 5));
+
+      // Daily Mystery Banner
+      const daily = getDailyPuzzle(len);
+      const isDone = !!appState.dailyDone[daily.dailyKey];
+      document.getElementById("dailyTopicIcon").textContent = daily.entry.topicIcon;
+      document.getElementById("dailyDateLabel").textContent = `Daily Mystery Word · ${getFormattedDate()}`;
+      document.getElementById("dailyTitle").textContent = isDone
+        ? `Solved Today's ${len}-Letter Mystery! 🎉`
+        : `Today's ${len}-Letter Bonus Puzzle (+1 Bonus ⭐)`;
+      document.getElementById("dailyMeta").textContent = `Topic: ${daily.entry.topicName} · ${len} Letters`;
+
+      const dailyBtn = document.getElementById("btnPlayDaily");
+      dailyBtn.textContent = isDone ? "Completed ✓" : "Play Daily 🌟";
+      dailyBtn.classList.toggle("done", isDone);
+
+      // Total solved
+      document.getElementById("totalSolvedLabel").textContent =
+        `${appState.totalWins} puzzle${appState.totalWins === 1 ? "" : "s"} solved`;
+
+      // Render 9 topic cards
+      const grid = document.getElementById("topicsGrid");
+      grid.innerHTML = "";
+      const key = len === 4 ? "w4" : "w5";
+
+      for (const tid of TOPIC_ORDER) {
+        const isMix = tid === "mix";
+        const t = isMix
+          ? { name: "Surprise Mix", icon: "🎲", tagline: "Random mystery words from every topic!" }
+          : GAME_DATA.topics[tid];
+
+        const total = isMix ? getAllCuratedEntries(len).length : t[key].length;
+        const solvedArr = appState.solvedByKey[`${tid}_${len}`] || [];
+        const solvedCount = Math.min(solvedArr.length, total);
+        const pct = total ? Math.round((solvedCount / total) * 100) : 0;
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "topic-card" + (tid === "books" ? " featured-books" : "");
+        card.innerHTML = `
+          <div class="topic-top">
+            <div class="topic-emoji" aria-hidden="true">${t.icon}</div>
+            <div class="topic-info">
+              <div class="topic-name">
+                <span>${t.name}</span>
+                ${tid === "books" ? `<span class="topic-fave-tag">★ Story Fave</span>` : ""}
+              </div>
+              <p class="topic-tagline">${t.tagline}</p>
+            </div>
+          </div>
+          <div class="topic-progress-row">
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <span class="progress-text">${solvedCount} / ${total}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          sfx.tap();
+          startTopicRound(tid, len);
+        });
+        grid.appendChild(card);
+      }
+    }
+
+    function showView(viewName) {
+      document.getElementById("homeView").classList.toggle("active", viewName === "home");
+      document.getElementById("gameView").classList.toggle("active", viewName === "game");
+      if (viewName === "home") renderHome();
+    }
+
+    /* =========================================================
+       START ROUND & BUILD BOARD / KEYBOARD
+       ========================================================= */
+    function startTopicRound(topicId, len, avoidWord = null) {
+      const entry = pickNextWord(topicId, len, avoidWord);
+      beginRound({ topicId, isDaily: false, dailyKey: null, len, entry });
+    }
+
+    function startDailyRound() {
+      const len = appState.wordLen;
+      const daily = getDailyPuzzle(len);
+      if (appState.dailyDone[daily.dailyKey]) {
+        const info = appState.dailyDone[daily.dailyKey];
+        showToast(`You already completed today's ${len}-letter Daily Mystery (${info.word})! Try ${len === 4 ? 5 : 4}-letter or a topic! 🌟`, 3200);
+        return;
+      }
+      beginRound({
+        topicId: daily.entry.topicId,
+        isDaily: true,
+        dailyKey: daily.dailyKey,
+        len,
+        entry: daily.entry
+      });
+    }
+
+    function beginRound({ topicId, isDaily, dailyKey, len, entry }) {
+      round = {
+        topicId,
+        isDaily,
+        dailyKey,
+        len,
+        entry,
+        row: 0,
+        col: 0,
+        grid: Array.from({ length: MAX_ROWS }, () => ""),
+        keyStates: {},
+        locked: false,
+        over: false
+      };
+
+      // Update topic pill (ONLY topic name — strictly no clues or hints!)
+      const pill = document.getElementById("activeTopicPill");
+      pill.classList.toggle("is-daily", isDaily);
+      if (isDaily) {
+        document.getElementById("activeTopicIcon").textContent = "🌟";
+        document.getElementById("activeTopicName").textContent = `Daily · ${entry.topicName}`;
+      } else if (topicId === "mix") {
+        document.getElementById("activeTopicIcon").textContent = "🎲";
+        document.getElementById("activeTopicName").textContent = "Surprise Mix";
+      } else {
+        const t = GAME_DATA.topics[topicId];
+        document.getElementById("activeTopicIcon").textContent = t.icon;
+        document.getElementById("activeTopicName").textContent = t.name;
+      }
+      document.getElementById("activeLenChip").textContent = `${len} Letters`;
+      document.getElementById("btnNewWord").style.visibility = isDaily ? "hidden" : "visible";
+
+      renderBoard();
+      renderKeyboard();
+      showView("game");
+    }
+
+    function renderBoard() {
+      const board = document.getElementById("board");
+      board.className = `board cols-${round.len}`;
+      board.innerHTML = "";
+      for (let r = 0; r < MAX_ROWS; r++) {
+        const rowEl = document.createElement("div");
+        rowEl.className = "board-row";
+        rowEl.id = `row-${r}`;
+        rowEl.setAttribute("role", "row");
+        for (let c = 0; c < round.len; c++) {
+          const tile = document.createElement("div");
+          tile.className = "tile";
+          tile.id = `tile-${r}-${c}`;
+          tile.setAttribute("role", "gridcell");
+          tile.setAttribute("aria-label", `Row ${r + 1}, letter ${c + 1}, empty`);
+          rowEl.appendChild(tile);
+        }
+        board.appendChild(rowEl);
+      }
+    }
+
+    const KB_ROWS = [
+      ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+      ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+      ["ENTER", "Z", "X", "C", "V", "B", "N", "M", "BACK"]
+    ];
+
+    function renderKeyboard() {
+      const kb = document.getElementById("keyboard");
+      kb.innerHTML = "";
+      for (const rowKeys of KB_ROWS) {
+        const rowEl = document.createElement("div");
+        rowEl.className = "kb-row";
+        for (const k of rowKeys) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "key-btn" + (k.length > 1 ? " wide" : "");
+          btn.dataset.key = k;
+          btn.textContent = k === "BACK" ? "⌫" : k;
+          btn.setAttribute("aria-label", k === "BACK" ? "Backspace" : k === "ENTER" ? "Submit guess" : k);
+          btn.addEventListener("click", () => handleKeyInput(k));
+          rowEl.appendChild(btn);
+        }
+        kb.appendChild(rowEl);
+      }
+      syncEnterReady();
+    }
+
+    function syncEnterReady() {
+      const enterBtn = document.querySelector('.key-btn[data-key="ENTER"]');
+      if (enterBtn) {
+        enterBtn.classList.toggle("enter-ready", !round.over && round.col === round.len);
+      }
+    }
+
+    const STATE_RANK = { absent: 1, present: 2, correct: 3 };
+
+    function updateKeyboardColors(guess, evals) {
+      for (let i = 0; i < guess.length; i++) {
+        const ch = guess[i];
+        const st = evals[i];
+        const cur = round.keyStates[ch];
+        if (!cur || STATE_RANK[st] > STATE_RANK[cur]) {
+          round.keyStates[ch] = st;
+          const btn = document.querySelector(`.key-btn[data-key="${ch}"]`);
+          if (btn) {
+            btn.classList.remove("absent", "present", "correct");
+            btn.classList.add(st);
+          }
+        }
+      }
+    }
+
+    /* =========================================================
+       INPUT HANDLING & GUESS SUBMISSION
+       ========================================================= */
+    function handleKeyInput(key) {
+      if (!document.getElementById("gameView").classList.contains("active")) return;
+      if (document.querySelector("dialog[open]")) return;
+      if (round.locked || round.over) return;
+
+      if (key === "BACK") {
+        if (round.col > 0) {
+          round.col -= 1;
+          round.grid[round.row] = round.grid[round.row].slice(0, -1);
+          const tile = document.getElementById(`tile-${round.row}-${round.col}`);
+          tile.textContent = "";
+          tile.classList.remove("filled");
+          tile.setAttribute("aria-label", `Row ${round.row + 1}, letter ${round.col + 1}, empty`);
+          sfx.back();
+          syncEnterReady();
+        }
+        return;
+      }
+
+      if (key === "ENTER") {
+        submitGuess();
+        return;
+      }
+
+      if (/^[A-Z]$/.test(key) && round.col < round.len) {
+        round.grid[round.row] += key;
+        const tile = document.getElementById(`tile-${round.row}-${round.col}`);
+        tile.textContent = key;
+        tile.classList.add("filled");
+        tile.setAttribute("aria-label", `Row ${round.row + 1}, letter ${round.col + 1}, ${key}`);
+        round.col += 1;
+        sfx.tap();
+        syncEnterReady();
+      }
+    }
+
+    function shakeCurrentRow() {
+      const rowEl = document.getElementById(`row-${round.row}`);
+      if (!rowEl) return;
+      rowEl.classList.remove("shake");
+      void rowEl.offsetWidth;
+      rowEl.classList.add("shake");
+    }
+
+    function isValidEnglishWord(word) {
+      const lower = word.toLowerCase();
+      return word.length === 4 ? DICT_4.has(lower) : DICT_5.has(lower);
+    }
+
+    function submitGuess() {
+      const guess = round.grid[round.row];
+      if (guess.length < round.len) {
+        sfx.invalid();
+        shakeCurrentRow();
+        showToast(`Type all ${round.len} letters first!`);
+        return;
+      }
+
+      if (!isValidEnglishWord(guess)) {
+        sfx.invalid();
+        shakeCurrentRow();
+        showToast("Not in our word list — try a real English word!");
+        return;
+      }
+
+      round.locked = true;
+      const target = round.entry.word;
+      const evals = evaluateGuess(guess, target);
+      const r = round.row;
+
+      for (let c = 0; c < round.len; c++) {
+        const tile = document.getElementById(`tile-${r}-${c}`);
+        sfx.flip(evals[c], c);
+        setTimeout(() => {
+          tile.classList.add("flip");
+          setTimeout(() => {
+            tile.classList.remove("filled");
+            tile.classList.add(evals[c]);
+            const labelMap = { correct: "right spot", present: "wrong spot", absent: "not in word" };
+            tile.setAttribute("aria-label", `${guess[c]}, ${labelMap[evals[c]]}`);
+          }, 210);
+        }, c * 115);
+      }
+
+      const revealMs = round.len * 115 + 320;
+      setTimeout(() => {
+        updateKeyboardColors(guess, evals);
+        const won = guess === target;
+
+        if (won) {
+          round.over = true;
+          for (let c = 0; c < round.len; c++) {
+            const tile = document.getElementById(`tile-${r}-${c}`);
+            setTimeout(() => tile.classList.add("win-bounce"), c * 75);
+          }
+          finishRound(true, r + 1);
+        } else if (r + 1 >= MAX_ROWS) {
+          round.over = true;
+          finishRound(false, MAX_ROWS);
+        } else {
+          round.row += 1;
+          round.col = 0;
+          round.locked = false;
+          syncEnterReady();
+        }
+      }, revealMs);
+    }
+
+    /* =========================================================
+       END OF ROUND: REWARDS, STICKERS, CONFETTI & RESULT MODAL
+       ========================================================= */
+    function finishRound(won, triesUsed) {
+      let starsEarned = 0;
+      const newlyUnlocked = [];
+
+      if (won) {
+        starsEarned = triesUsed <= 3 ? 3 : triesUsed <= 5 ? 2 : 1;
+        if (round.isDaily) starsEarned += 1;
+
+        appState.stars += starsEarned;
+        appState.totalWins += 1;
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+        if (round.len === 5) appState.wins5 = (appState.wins5 || 0) + 1;
+        if (round.topicId === "mix") appState.mixWins = (appState.mixWins || 0) + 1;
+        if (triesUsed <= 2) appState.fastWins = (appState.fastWins || 0) + 1;
+
+        // Mark solved in the entry's home topic AND in mix if played via mix
+        const recordSolved = (tid) => {
+          const sk = `${tid}_${round.len}`;
+          const list = appState.solvedByKey[sk] || [];
+          if (!list.includes(round.entry.word)) {
+            list.push(round.entry.word);
+            appState.solvedByKey[sk] = list;
+          }
+        };
+        recordSolved(round.entry.topicId);
+        if (round.topicId === "mix") recordSolved("mix");
+
+        if (round.isDaily && round.dailyKey) {
+          appState.dailyDone[round.dailyKey] = { won: true, word: round.entry.word };
+        }
+
+        // Check sticker unlocks
+        const have = new Set(appState.unlockedStickers);
+        for (const st of STICKERS) {
+          if (!have.has(st.id) && st.check(appState)) {
+            appState.unlockedStickers.push(st.id);
+            newlyUnlocked.push(st);
+          }
+        }
+
+        saveState();
+        updateHeader();
+
+        sfx.win();
+        if (newlyUnlocked.length > 0) sfx.sticker();
+        launchConfetti();
+      } else {
+        appState.streak = 0;
+        if (round.isDaily && round.dailyKey) {
+          appState.dailyDone[round.dailyKey] = { won: false, word: round.entry.word };
+        }
+        saveState();
+        updateHeader();
+        sfx.gentleEnd();
+      }
+
+      setTimeout(() => openResultDialog(won, triesUsed, starsEarned, newlyUnlocked), won ? 560 : 320);
+    }
+
+    function openResultDialog(won, triesUsed, starsEarned, newlyUnlocked) {
+      const e = round.entry;
+      document.getElementById("resModalTitle").textContent = won
+        ? (round.isDaily ? "🌟 Daily Mystery Solved!" : "✨ Puzzle Solved!")
+        : "💛 Good Try, Zoya!";
+
+      document.getElementById("resEmoji").textContent = e.emoji || (won ? "🎉" : "🌟");
+      document.getElementById("resHeading").textContent = won
+        ? WIN_CHEERS[Math.floor(Math.random() * WIN_CHEERS.length)]
+        : "So close! You'll get the next one!";
+
+      document.getElementById("resSub").textContent = won
+        ? `You found it in ${triesUsed} ${triesUsed === 1 ? "try" : "tries"}! (${e.topicIcon} ${e.topicName})`
+        : `The mystery word from ${e.topicIcon} ${e.topicName} was:`;
+
+      const tilesWrap = document.getElementById("resTiles");
+      tilesWrap.innerHTML = "";
+      for (const ch of e.word) {
+        const t = document.createElement("div");
+        t.className = "reveal-mini-tile" + (won ? "" : " missed");
+        t.textContent = ch;
+        tilesWrap.appendChild(t);
+      }
+
+      const starsPill = document.getElementById("resStarsPill");
+      if (won) {
+        starsPill.style.display = "inline-flex";
+        starsPill.textContent = `${"⭐".repeat(starsEarned)} +${starsEarned} Star${starsEarned === 1 ? "" : "s"}!${round.isDaily ? " (Includes Daily Bonus!)" : ""}`;
+      } else {
+        starsPill.style.display = "none";
+      }
+
+      document.getElementById("resFact").textContent = e.fact;
+
+      const stickersWrap = document.getElementById("resNewStickersWrap");
+      stickersWrap.innerHTML = "";
+      for (const st of newlyUnlocked) {
+        const b = document.createElement("div");
+        b.className = "new-sticker-banner";
+        b.innerHTML = `
+          <div class="ns-icon">${st.icon}</div>
+          <div>
+            <strong>New Sticker Unlocked: ${st.name}!</strong>
+            <span>${st.desc}</span>
+          </div>
+        `;
+        stickersWrap.appendChild(b);
+      }
+
+      const nextBtn = document.getElementById("btnResNext");
+      nextBtn.textContent = round.isDaily ? "Play More Topics →" : (won ? "Next Word →" : "Try Another Word →");
+
+      document.getElementById("resultDialog").showModal();
+    }
+
+    /* =========================================================
+       STICKER BOOK DIALOG
+       ========================================================= */
+    function openStickersDialog() {
+      document.getElementById("stStars").textContent = appState.stars;
+      document.getElementById("stWins").textContent = appState.totalWins;
+      document.getElementById("stStreak").textContent = appState.streak;
+      document.getElementById("stBest").textContent = appState.bestStreak;
+
+      const unlockedSet = new Set(appState.unlockedStickers);
+      document.getElementById("stickerCountLabel").textContent =
+        `${unlockedSet.size} of ${STICKERS.length} stickers unlocked`;
+
+      const grid = document.getElementById("stickersGrid");
+      grid.innerHTML = "";
+      for (const st of STICKERS) {
+        const isUnlocked = unlockedSet.has(st.id);
+        const card = document.createElement("div");
+        card.className = "sticker-item " + (isUnlocked ? "unlocked" : "locked");
+        card.innerHTML = `
+          <div class="sticker-badge-circle" aria-hidden="true">${isUnlocked ? st.icon : "🔒"}</div>
+          <div class="sticker-name">${st.name}</div>
+          <div class="sticker-desc">${st.desc}</div>
+        `;
+        grid.appendChild(card);
+      }
+
+      document.getElementById("stickersDialog").showModal();
+    }
+
+    /* =========================================================
+       EVENT WIRING
+       ========================================================= */
+    document.getElementById("len4Btn").addEventListener("click", () => {
+      appState.wordLen = 4;
+      saveState();
+      sfx.tap();
+      renderHome();
+    });
+    document.getElementById("len5Btn").addEventListener("click", () => {
+      appState.wordLen = 5;
+      saveState();
+      sfx.tap();
+      renderHome();
+    });
+
+    document.querySelectorAll("[data-set-theme]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        sfx.tap();
+        applyTheme(btn.dataset.setTheme);
+      });
+    });
+
+    document.getElementById("btnThemeCycle").addEventListener("click", () => {
+      const idx = THEMES.findIndex(t => t.id === appState.theme);
+      const next = THEMES[(idx + 1) % THEMES.length];
+      sfx.tap();
+      applyTheme(next.id);
+    });
+
+    document.getElementById("btnSound").addEventListener("click", () => {
+      appState.soundOn = !appState.soundOn;
+      saveState();
+      updateHeader();
+      if (appState.soundOn) sfx.tap();
+    });
+
+    document.getElementById("btnStickers").addEventListener("click", () => {
+      sfx.tap();
+      openStickersDialog();
+    });
+
+    document.getElementById("btnHelp").addEventListener("click", () => {
+      sfx.tap();
+      document.getElementById("helpDialog").showModal();
+    });
+
+    document.getElementById("hcSwitch").addEventListener("click", () => {
+      appState.highContrast = !appState.highContrast;
+      document.body.classList.toggle("high-contrast", appState.highContrast);
+      saveState();
+      updateHeader();
+      sfx.tap();
+    });
+
+    document.getElementById("btnPlayDaily").addEventListener("click", () => {
+      sfx.tap();
+      startDailyRound();
+    });
+
+    document.getElementById("btnBackHome").addEventListener("click", () => {
+      sfx.tap();
+      showView("home");
+    });
+
+    document.getElementById("btnNewWord").addEventListener("click", () => {
+      if (round.isDaily) return;
+      sfx.tap();
+      startTopicRound(round.topicId, round.len, round.entry ? round.entry.word : null);
+      showToast("Fresh word ready!");
+    });
+
+    document.getElementById("btnResTopics").addEventListener("click", () => {
+      document.getElementById("resultDialog").close();
+      sfx.tap();
+      showView("home");
+    });
+
+    document.getElementById("btnResNext").addEventListener("click", () => {
+      document.getElementById("resultDialog").close();
+      sfx.tap();
+      if (round.isDaily) {
+        showView("home");
+      } else {
+        startTopicRound(round.topicId, round.len, round.entry ? round.entry.word : null);
+      }
+    });
+
+    // Dialog close buttons & light-dismiss on backdrop click
+    document.querySelectorAll("[data-close-dialog]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const dlg = document.getElementById(btn.dataset.closeDialog);
+        if (dlg) dlg.close();
+      });
+    });
+    document.querySelectorAll("dialog.quest-modal").forEach(dlg => {
+      dlg.addEventListener("click", (e) => {
+        if (e.target === dlg) dlg.close();
+      });
+    });
+
+    // Physical keyboard support
+    window.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "Backspace") {
+        if (document.getElementById("gameView").classList.contains("active") && !document.querySelector("dialog[open]")) {
+          e.preventDefault();
+          handleKeyInput("BACK");
+        }
+      } else if (e.key === "Enter") {
+        if (document.getElementById("gameView").classList.contains("active") && !document.querySelector("dialog[open]")) {
+          e.preventDefault();
+          handleKeyInput("ENTER");
+        }
+      } else if (/^[a-zA-Z]$/.test(e.key)) {
+        handleKeyInput(e.key.toUpperCase());
+      }
+    });
+
+    /* =========================================================
+       INIT
+       ========================================================= */
+    applyTheme(appState.theme);
+    updateHeader();
+    renderHome();
+  </script>
+</body>
+</html>
