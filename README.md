@@ -1,11 +1,12 @@
 # Zoya's WordQuest ✨
 
-A kid-friendly topic Wordle game built for a 2nd grader — playable directly in any browser!
+A topic-based Wordle game built for a 2nd grader — plus a built-in Regular Wordle mode for older players (`> 15`) and full US / UK English support!
 
 **Play live:** https://ajnayar.github.io/zoyas-wordquest/
 
-### Highlights
-- **9 Topics (414 curated words)**: Books & Adventures (inspired by Harry Potter, *Famous Five*, and *Secret Seven*), Animals & Pets, Magic & Fairy Tales, Yummy Foods & Treats, Nature & Space, School/Art/Music, Colors/Clothes/Sparkles, Sports/Games/Playtime, and Surprise Mix
-- **4-Letter (Easy) & 5-Letter (Challenge)** modes, 6 guesses each
-- **Built-in 9,912-word English dictionary** for real-word spelling practice
-- **Daily Mystery Word**, **18 collectible stickers**, **fun mini-facts**, confetti, 3 switchable themes, and gentle Web Audio chimes
+### Features
+- **4 Age-Group Modes**:
+  - **6–9 (Kids)** & **10–15 (Junior)**: 9 selectable topics (including *Books & Adventures* inspired by Harry Potter, *Famous Five*, and *Secret Seven*), 4-letter & 5-letter modes, Daily Mystery Word, 18 collectible stickers, stars, confetti, and fun mini-facts.
+  - **16–24** & **25+ (Regular)**: Automatically switches to a clean **Regular WORDLE** layout with standard 5-letter English words, Daily & Unlimited modes, Guess Distribution stats, and emoji grid sharing.
+- **US ↔ UK English Slider**: Slide seamlessly between **US English** and **UK English** dictionaries, puzzles, and spellings (e.g., `GRAY`/`COLOR`/`MATH` vs `GREY`/`ODOUR`/`METRE`/`MATHS`).
+- **4 Switchable Themes**: Storybook Magic, Cozy Woodland, Sunny Rainbow, and **Classic Theme**.
